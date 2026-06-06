@@ -11,12 +11,16 @@
   <!-- ===================== NAVBAR ===================== -->
   <nav class="navbar" id="navbar">
     <div class="nav-container">
-      <!-- Logo -->
-      <a href="#hero" class="nav-logo">
-        <span class="logo-icon">☽</span>Fikih<span class="logo-go">GO</span>
-      </a>
+      <a href="#hero" class="nav-logo">FikihGO</a>
 
-      <!-- Menu utama -->
+      <!-- Tombol hamburger untuk mobile -->
+      <button class="hamburger" id="hamburger" aria-label="Buka menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Menu navigasi -->
       <ul class="nav-menu" id="nav-menu">
         <li><a href="#hero"    class="nav-link">Beranda</a></li>
         <li><a href="#masalah" class="nav-link">Masalah</a></li>
@@ -24,171 +28,117 @@
         <li><a href="#fitur"   class="nav-link">Fitur</a></li>
         <li><a href="#akses"   class="nav-link">Akses</a></li>
         <li><a href="#tim"     class="nav-link">Tim</a></li>
-        <!-- Tombol CTA di navbar -->
-        <li><a href="belajar.html" class="nav-cta">Mulai Belajar</a></li>
       </ul>
-
-      <!-- Tombol hamburger untuk mobile -->
-      <button class="hamburger" id="hamburger" aria-label="Buka menu">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </nav>
 
   <!-- ===================== HERO ===================== -->
-  <section class="hero" id="hero">
-    <!-- Dekorasi latar belakang geometris -->
-    <div class="hero-bg-shape shape-1"></div>
-    <div class="hero-bg-shape shape-2"></div>
-    <div class="hero-bg-shape shape-3"></div>
-
+  <section class="section hero" id="hero">
     <div class="container hero-grid">
 
       <!-- Kolom kiri: teks -->
       <div class="hero-text fade-in">
-        <div class="hero-badge">
-          <span class="badge-dot"></span>
-          📱 Aplikasi Android &nbsp;·&nbsp; Madrasah Ibtidaiyah
-        </div>
-
-        <h1>Belajar Fikih <br><em>Mudah, Interaktif,<br>dan Menyenangkan</em></h1>
-
+        <span class="hero-badge">Aplikasi Pembelajaran Android</span>
+        <h1 class="hero-title">FikihGO</h1>
+        <p class="hero-tagline">Aplikasi Pembelajaran Fikih Dasar Berbasis Android untuk Siswa Madrasah Ibtidaiyah</p>
         <p class="hero-desc">
-          FIKIHGO dirancang untuk membantu siswa MI memahami materi thaharah
-          melalui bacaan, video pembelajaran, serta game edukatif yang menarik.
+          FIKIHGO adalah aplikasi pembelajaran fikih berbasis Android yang dirancang untuk membantu
+          siswa Madrasah Ibtidaiyah memahami materi thaharah secara mudah, interaktif, dan menyenangkan
+          melalui materi bacaan, video pembelajaran, serta game edukatif.
         </p>
-
-        <!-- Statistik singkat -->
-        <div class="hero-stats">
-          <div class="stat-item"><strong>5</strong><span>Bab Materi</span></div>
-          <div class="stat-divider"></div>
-          <div class="stat-item"><strong>10+</strong><span>Subbab</span></div>
-          <div class="stat-divider"></div>
-          <div class="stat-item"><strong>3</strong><span>Metode Belajar</span></div>
-        </div>
-
-        <!-- Tombol aksi -->
-        <div class="hero-buttons">
-          <a href="belajar.html" class="btn btn-primary">
-            <span>Mulai Belajar</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <a href="#" class="btn btn-outline">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            <span>Download APK</span>
-          </a>
+        <div class="hero-actions">
+          <a href="belajar.html" class="btn btn-primary">Mulai Belajar</a>
+          <a href="https://drive.google.com/file/d/1fT2hbmDcatmHZr62DiRV8SnCkdFyoB09/view?usp=drive_link"
+             target="_blank" class="btn btn-outline">Download APK</a>
         </div>
       </div>
 
       <!-- Kolom kanan: gambar mockup -->
-      <div class="hero-image fade-in delay-2">
-        <div class="hero-img-frame">
-          <div class="hero-img-glow"></div>
-          <img
-            src="https://i.ibb.co.com/RTbnzht5/Chat-GPT-Image-Apr-30-2026-10-47-17-PM.png"
-            alt="Tampilan aplikasi pembelajaran FIKIHGO"
-            onerror="this.parentElement.parentElement.classList.add('img-error');"
-          />
-          <div class="img-error-msg">🖼️ Gambar belum ditambahkan</div>
-        </div>
+      <div class="hero-image fade-in fade-delay">
+        <img
+          src="https://i.ibb.co.com/TxyTJqX1/Chat-GPT-Image-27-Mei-2026-19-26-11.png"
+          alt="Tampilan aplikasi pembelajaran FIKIHGO"
+          class="hero-img"
+          onerror="this.parentElement.classList.add('img-fallback')"
+        />
       </div>
 
     </div>
   </section>
 
   <!-- ===================== MASALAH ===================== -->
-  <section class="section masalah" id="masalah">
+  <section class="section" id="masalah">
     <div class="container">
-
       <div class="section-header fade-in">
-        <span class="section-tag">Latar Belakang</span>
-        <h2>Tantangan Pembelajaran Fikih<br>di Madrasah Ibtidaiyah</h2>
-        <p>Pembelajaran fikih masih menghadapi beberapa tantangan yang menyebabkan siswa kurang memahami materi secara maksimal.</p>
+        <h2>Permasalahan Pembelajaran Fikih di Sekolah</h2>
+        <p>
+          Pembelajaran fikih di tingkat Madrasah Ibtidaiyah masih menghadapi beberapa tantangan
+          yang menyebabkan siswa kurang memahami materi secara maksimal.
+        </p>
       </div>
 
-      <!-- 3 card masalah dengan nomor besar -->
-      <div class="masalah-grid">
+      <!-- 3 card masalah -->
+      <div class="card-grid card-grid-3 fade-in">
 
-        <div class="masalah-card fade-in">
-          <div class="masalah-num">01</div>
-          <div class="masalah-icon-wrap">📚</div>
+        <div class="card card-masalah">
+          <div class="card-icon">📚</div>
           <h3>Metode Konvensional</h3>
-          <p>Materi fikih sering dijelaskan hanya menggunakan buku sehingga siswa mudah merasa bosan dan kurang tertarik.</p>
+          <p>Materi fikih sering dijelaskan hanya menggunakan buku sehingga siswa mudah merasa bosan.</p>
         </div>
 
-        <div class="masalah-card fade-in delay-1">
-          <div class="masalah-num">02</div>
-          <div class="masalah-icon-wrap">👁️</div>
-          <h3>Kurang Visual & Praktik</h3>
-          <p>Kurangnya media visual membuat siswa kesulitan memahami tata cara bersuci seperti wudhu dan tayamum.</p>
+        <div class="card card-masalah">
+          <div class="card-icon">🎥</div>
+          <h3>Kurang Media Visual</h3>
+          <p>Kurangnya media visual dan praktik membuat siswa kesulitan memahami tata cara bersuci dengan benar.</p>
         </div>
 
-        <div class="masalah-card fade-in delay-2">
-          <div class="masalah-num">03</div>
-          <div class="masalah-icon-wrap">🎯</div>
-          <h3>Evaluasi Kurang Menarik</h3>
-          <p>Belum banyak media interaktif yang menyediakan evaluasi belajar secara menarik dan menyenangkan.</p>
+        <div class="card card-masalah">
+          <div class="card-icon">🎮</div>
+          <h3>Minim Evaluasi Interaktif</h3>
+          <p>Belum banyak media pembelajaran interaktif yang menyediakan evaluasi belajar secara menarik.</p>
         </div>
 
       </div>
 
-      <!-- Banner target pengguna -->
-      <div class="target-banner fade-in">
-        <span class="target-icon">🎓</span>
-        <p>Dirancang khusus untuk <strong>Siswa Madrasah Ibtidaiyah (MI)</strong></p>
-      </div>
-
+      <p class="target-label fade-in">🎯 Target Pengguna: <strong>Siswa Madrasah Ibtidaiyah (MI)</strong></p>
     </div>
   </section>
 
   <!-- ===================== SOLUSI ===================== -->
-  <section class="section solusi" id="solusi">
+  <section class="section section-alt" id="solusi">
     <div class="container">
-      <div class="solusi-grid">
+      <div class="section-header fade-in">
+        <h2>Solusi Pembelajaran Fikih Digital Interaktif</h2>
+      </div>
 
-        <!-- Gambar kiri -->
-        <div class="solusi-image fade-in">
-          <div class="solusi-img-frame">
-            <div class="solusi-img-deco"></div>
-            <img
-              src="https://i.ibb.co.com/v6n44S8b/Chat-GPT-Image-Apr-30-2026-10-58-55-PM.png"
-              alt="Tampilan aplikasi pembelajaran FikihGO"
-              onerror="this.parentElement.parentElement.classList.add('img-error');"
-            />
-            <div class="img-error-msg">🖼️ Gambar belum ditambahkan</div>
-          </div>
+      <div class="solusi-grid fade-in">
+
+        <!-- Teks solusi -->
+        <div class="solusi-text">
+          <p class="solusi-desc">
+            FikihGO hadir sebagai aplikasi pembelajaran fikih dasar berbasis Android yang dirancang
+            untuk membantu siswa memahami materi thaharah dengan lebih menarik, mudah dipahami, dan interaktif.
+          </p>
+          <p class="solusi-cara">
+            <strong>Cara kerja:</strong> Siswa dapat memilih bab pembelajaran, membaca materi, menonton
+            video pembelajaran, lalu mengerjakan game atau kuis untuk mengukur pemahaman mereka.
+          </p>
+
+          <ul class="solusi-manfaat">
+            <li>✅ Membantu siswa memahami materi fikih dengan lebih mudah.</li>
+            <li>✅ Meningkatkan minat belajar melalui media interaktif.</li>
+            <li>✅ Mendorong siswa belajar mandiri secara fleksibel.</li>
+          </ul>
         </div>
 
-        <!-- Teks kanan -->
-        <div class="solusi-text fade-in delay-1">
-          <span class="section-tag">Solusi Kami</span>
-          <h2>Pembelajaran Fikih<br>Digital & Interaktif</h2>
-          <p>FikihGO hadir sebagai solusi pembelajaran fikih dasar berbasis Android yang dirancang agar siswa memahami materi thaharah dengan cara yang lebih menarik dan mudah dipahami.</p>
-
-          <!-- Cara kerja singkat -->
-          <div class="cara-kerja">
-            <div class="cara-icon">⚙️</div>
-            <div>
-              <strong>Cara Kerja</strong>
-              <p>Siswa memilih bab, membaca materi, menonton video, lalu mengerjakan game atau kuis untuk mengukur pemahaman.</p>
-            </div>
-          </div>
-
-          <!-- Daftar manfaat -->
-          <ul class="manfaat-list">
-            <li>
-              <span class="manfaat-check">✓</span>
-              <span>Membantu siswa memahami materi fikih dengan lebih mudah.</span>
-            </li>
-            <li>
-              <span class="manfaat-check">✓</span>
-              <span>Meningkatkan minat belajar melalui media interaktif.</span>
-            </li>
-            <li>
-              <span class="manfaat-check">✓</span>
-              <span>Mendorong siswa belajar mandiri secara fleksibel.</span>
-            </li>
-          </ul>
+        <!-- Gambar solusi -->
+        <div class="solusi-image">
+          <img
+            src="https://i.ibb.co.com/PGSzcHg2/Chat-GPT-Image-27-Mei-2026-19-29-02.png"
+            alt="Tampilan aplikasi pembelajaran FikihGO"
+            class="solusi-img"
+            onerror="this.parentElement.classList.add('img-fallback')"
+          />
         </div>
 
       </div>
@@ -196,38 +146,39 @@
   </section>
 
   <!-- ===================== FITUR ===================== -->
-  <section class="section fitur" id="fitur">
+  <section class="section" id="fitur">
     <div class="container">
-
       <div class="section-header fade-in">
-        <span class="section-tag">Keunggulan Aplikasi</span>
         <h2>Fitur Unggulan FikihGO</h2>
-        <p>Berbagai fitur pembelajaran interaktif yang membantu siswa memahami materi thaharah dengan lebih menyenangkan.</p>
+        <p>
+          FIKIHGO menyediakan berbagai fitur pembelajaran interaktif yang membantu siswa
+          memahami materi thaharah dengan lebih menyenangkan.
+        </p>
       </div>
 
-      <!-- Grid 4 card fitur dengan ikon berwarna -->
-      <div class="fitur-grid">
+      <!-- Grid 4 fitur -->
+      <div class="card-grid card-grid-4 fade-in">
 
-        <div class="fitur-card fade-in">
-          <div class="fitur-icon-wrap" style="--ic: #E8F4FD;">📖</div>
+        <div class="card card-fitur">
+          <div class="fitur-icon">📖</div>
           <h3>Materi Pembelajaran Lengkap</h3>
-          <p>Materi thaharah disusun berdasarkan bab dan subbab yang mudah dipahami siswa MI.</p>
+          <p>Materi thaharah disusun berdasarkan bab dan subbab yang mudah dipahami siswa Madrasah Ibtidaiyah.</p>
         </div>
 
-        <div class="fitur-card fade-in delay-1">
-          <div class="fitur-icon-wrap" style="--ic: #FFF3E0;">🎬</div>
+        <div class="card card-fitur">
+          <div class="fitur-icon">🎬</div>
           <h3>Video Pembelajaran Interaktif</h3>
-          <p>Video membantu siswa memahami praktik wudhu, tayamum, dan bersuci dengan benar.</p>
+          <p>Video pembelajaran membantu siswa memahami praktik wudhu, tayamum, dan bersuci dengan benar.</p>
         </div>
 
-        <div class="fitur-card fade-in delay-2">
-          <div class="fitur-icon-wrap" style="--ic: #F3E5F5;">🎮</div>
-          <h3>Game & Kuis Edukatif</h3>
-          <p>Permainan edukatif dan kuis pilihan ganda untuk melatih pemahaman siswa secara menyenangkan.</p>
+        <div class="card card-fitur">
+          <div class="fitur-icon">🕹️</div>
+          <h3>Game dan Kuis Edukatif</h3>
+          <p>Tersedia permainan edukatif dan kuis pilihan ganda untuk melatih pemahaman siswa.</p>
         </div>
 
-        <div class="fitur-card fade-in delay-3">
-          <div class="fitur-icon-wrap" style="--ic: #E8F5E9;">✨</div>
+        <div class="card card-fitur">
+          <div class="fitur-icon">🌟</div>
           <h3>Tampilan Ramah Anak</h3>
           <p>Desain aplikasi dibuat sederhana, menarik, dan mudah digunakan oleh siswa sekolah dasar.</p>
         </div>
@@ -236,84 +187,98 @@
     </div>
   </section>
 
-  <!-- ===================== AKSES PRODUK ===================== -->
-  <section class="section akses" id="akses">
+  <!-- ===================== AKSES PRODUK / DEMO ===================== -->
+  <section class="section section-akses" id="akses">
     <div class="container">
       <div class="akses-box fade-in">
-        <div class="akses-ornamen">☽</div>
-        <span class="section-tag tag-light">Mulai Sekarang</span>
         <h2>Akses Pembelajaran FikihGO</h2>
-        <p>Mulai pembelajaran fikih interaktif bersama FIKIHGO melalui halaman belajar digital yang mudah digunakan kapan saja.</p>
-        <div class="akses-buttons">
-          <!-- Tombol menuju halaman website pembelajaran -->
-          <a href="belajar.html" class="btn btn-white">🌐 &nbsp;Mulai Belajar Web</a>
-          <!-- Tombol download APK – ganti href dengan link file APK -->
-          <a href="#" class="btn btn-outline-white">📥 &nbsp;Download APK</a>
+        <p>Mulai pembelajaran fikih interaktif bersama FIKIHGO melalui halaman belajar digital yang mudah digunakan.</p>
+        <div class="akses-actions">
+          <a href="belajar.html" class="btn btn-primary btn-large">Mulai Belajar</a>
+          <a href="https://drive.google.com/file/d/1fT2hbmDcatmHZr62DiRV8SnCkdFyoB09/view?usp=drive_link"
+             target="_blank" class="btn btn-outline-white btn-large">⬇ Download APK</a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===================== TIM ===================== -->
-  <section class="section tim" id="tim">
+  <section class="section" id="tim">
     <div class="container">
-
       <div class="section-header fade-in">
-        <span class="section-tag">Tentang Kami</span>
         <h2>Tim Pengembang FikihGO</h2>
-        <p>Kelompok 3 Asysafi'iyah — mahasiswa PAI UMY yang mengembangkan aplikasi pembelajaran fikih berbasis digital.</p>
+        <p>
+          Kelompok 3 Asysafi'iyah merupakan tim mahasiswa PAI UMY yang mengembangkan aplikasi
+          pembelajaran fikih berbasis digital untuk mendukung pembelajaran interaktif di Madrasah Ibtidaiyah.
+        </p>
       </div>
 
-      <div class="tim-grid">
+      <!-- Grid 5 anggota tim -->
+      <div class="tim-grid fade-in">
 
-        <div class="tim-card fade-in">
-          <div class="foto-frame">
-            <img src="https://i.ibb.co.com/FLdVkdNp/DIDIW.jpg" alt="Foto Didi"
-              onerror="this.parentElement.classList.add('foto-error');this.style.display='none';" />
-            <div class="foto-fallback">👤</div>
+        <div class="card card-tim">
+          <div class="tim-foto-wrap">
+            <img
+              src="https://i.ibb.co.com/FLdVkdNp/DIDIW.jpg"
+              alt="Foto Didi"
+              class="tim-foto"
+              onerror="this.src=''; this.parentElement.classList.add('foto-fallback')"
+            />
           </div>
           <h3>Didi Aldiansyah</h3>
-          <span class="peran ketua">⭐ Ketua Tim</span>
+          <span class="tim-peran">Ketua Tim</span>
         </div>
 
-        <div class="tim-card fade-in delay-1">
-          <div class="foto-frame">
-            <img src="https://i.ibb.co.com/G3tf3SHB/foto.jpg" alt="Foto Rifky"
-              onerror="this.parentElement.classList.add('foto-error');this.style.display='none';" />
-            <div class="foto-fallback">👤</div>
+        <div class="card card-tim">
+          <div class="tim-foto-wrap">
+            <img
+              src="https://i.ibb.co.com/G3tf3SHB/foto.jpg"
+              alt="Foto Rifky"
+              class="tim-foto"
+              onerror="this.src=''; this.parentElement.classList.add('foto-fallback')"
+            />
           </div>
           <h3>Rifky Maulana Rahman</h3>
-          <span class="peran">Desainer Aplikasi</span>
+          <span class="tim-peran">Desainer Aplikasi</span>
         </div>
 
-        <div class="tim-card fade-in delay-2">
-          <div class="foto-frame">
-            <img src="https://i.ibb.co.com/nqxX5Bk3/ariniw.jpg" alt="Foto Arini"
-              onerror="this.parentElement.classList.add('foto-error');this.style.display='none';" />
-            <div class="foto-fallback">👤</div>
+        <div class="card card-tim">
+          <div class="tim-foto-wrap">
+            <img
+              src="https://i.ibb.co.com/nqxX5Bk3/ariniw.jpg"
+              alt="Foto Arini"
+              class="tim-foto"
+              onerror="this.src=''; this.parentElement.classList.add('foto-fallback')"
+            />
           </div>
           <h3>Arini Dwi Rahmawati</h3>
-          <span class="peran">Content Developer</span>
+          <span class="tim-peran">Content Developer</span>
         </div>
 
-        <div class="tim-card fade-in delay-3">
-          <div class="foto-frame">
-            <img src="https://i.ibb.co.com/TqwGsLMZ/Nailaw.jpg" alt="Foto Naila"
-              onerror="this.parentElement.classList.add('foto-error');this.style.display='none';" />
-            <div class="foto-fallback">👤</div>
+        <div class="card card-tim">
+          <div class="tim-foto-wrap">
+            <img
+              src="https://i.ibb.co.com/TqwGsLMZ/Nailaw.jpg"
+              alt="Foto Naila"
+              class="tim-foto"
+              onerror="this.src=''; this.parentElement.classList.add('foto-fallback')"
+            />
           </div>
           <h3>Naila Ramadhani</h3>
-          <span class="peran">Pengembang Aplikasi</span>
+          <span class="tim-peran">Pengembang Aplikasi</span>
         </div>
 
-        <div class="tim-card fade-in delay-4">
-          <div class="foto-frame">
-            <img src="https://i.ibb.co.com/nsmNJXQQ/alexx.jpg" alt="Foto Fais"
-              onerror="this.parentElement.classList.add('foto-error');this.style.display='none';" />
-            <div class="foto-fallback">👤</div>
+        <div class="card card-tim">
+          <div class="tim-foto-wrap">
+            <img
+              src="https://i.ibb.co.com/nsmNJXQQ/alexx.jpg"
+              alt="Foto Fais"
+              class="tim-foto"
+              onerror="this.src=''; this.parentElement.classList.add('foto-fallback')"
+            />
           </div>
           <h3>Fais Husen</h3>
-          <span class="peran">Dokumentasi & Pengujian</span>
+          <span class="tim-peran">Dokumentasi dan Pengujian</span>
         </div>
 
       </div>
@@ -322,40 +287,13 @@
 
   <!-- ===================== FOOTER ===================== -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-
-        <div class="footer-brand">
-          <a href="#hero" class="nav-logo footer-logo">
-            <span class="logo-icon">☽</span>Fikih<span class="logo-go">GO</span>
-          </a>
-          <p>Aplikasi pembelajaran fikih dasar berbasis Android untuk siswa Madrasah Ibtidaiyah.</p>
-        </div>
-
-        <div class="footer-links">
-          <h4>Navigasi</h4>
-          <ul>
-            <li><a href="#masalah">Latar Belakang</a></li>
-            <li><a href="#solusi">Solusi</a></li>
-            <li><a href="#fitur">Fitur</a></li>
-            <li><a href="#tim">Tim</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-links">
-          <h4>Akses Produk</h4>
-          <ul>
-            <li><a href="belajar.html">Mulai Belajar</a></li>
-            <li><a href="#">Download APK</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="footer-bottom">
-        <p class="footer-note">Media pembelajaran ini dibuat untuk memenuhi tugas mata kuliah Pengembangan Aplikasi Pembelajaran — Prodi PAI UMY 2026.</p>
-        <p class="footer-copy">© 2026 FikihGO &nbsp;·&nbsp; Kelompok 3 Asysafi'iyah &nbsp;·&nbsp; D/PAI</p>
-      </div>
+    <div class="container footer-inner">
+      <p class="footer-nama"><strong>FikihGO</strong> – Kelompok 3 – Asysafi'iyah</p>
+      <p class="footer-kelas">Kelas D / PAI &nbsp;|&nbsp; Tahun 2026</p>
+      <p class="footer-catatan">
+        Media pembelajaran ini dibuat untuk memenuhi tugas mata kuliah Pengembangan Aplikasi
+        Pembelajaran Program Studi PAI UMY Tahun 2026.
+      </p>
     </div>
   </footer>
 
