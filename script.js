@@ -1,79 +1,107 @@
 // ============================================================
-// script.js – FikihGO
-// JavaScript murni tanpa library
+// script.js – FikihGO Landing Page
+// Berisi: hamburger menu, smooth scroll, animasi scroll,
+//         dan penanganan gambar gagal dimuat.
 // ============================================================
 
-// ============================================================
-// 1. HAMBURGER MENU MOBILE
-// ============================================================
-const hamburger = document.getElementById('hamburger');
-const navMenu   = document.getElementById('nav-menu');
+// ---- 1. HAMBURGER MENU (untuk mobile) ----
+// Ambil elemen hamburger dan daftar menu
+var hamburger = document.getElementById('hamburger');
+var navMenu   = document.getElementById('nav-menu');
 
-if (hamburger && navMenu) {
-  hamburger.addEventListener('click', function () {
-    hamburger.classList.toggle('open');
-    navMenu.classList.toggle('open');
+// Saat tombol hamburger diklik, buka/tutup menu
+hamburger.addEventListener('click', function () {
+  navMenu.classList.toggle('open');
+});
+
+// Saat link menu diklik, tutup menu otomatis
+var navLinks = document.querySelectorAll('.nav-link');
+navLinks.forEach(function (link) {
+  link.addEventListener('click', function () {
+    navMenu.classList.remove('open');
   });
+});
 
-  navMenu.querySelectorAll('.nav-link, .nav-cta').forEach(function (link) {
-    link.addEventListener('click', function () {
-      hamburger.classList.remove('open');
-      navMenu.classList.remove('open');
-    });
+
+// ---- 2. SMOOTH SCROLL ----
+// Saat link internal (#...) diklik, scroll ke section secara halus
+document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+  anchor.addEventListener('click', function (e) {
+    var target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      // Hitung posisi dengan mempertimbangkan tinggi navbar
+      var navbarHeight = document.getElementById('navbar').offsetHeight;
+      var targetTop    = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+      window.scrollTo({ top: targetTop, behavior: 'smooth' });
+    }
   });
-}
+});
 
-// ============================================================
-// 2. ANIMASI FADE-IN SAAT SCROLL
-// ============================================================
-const fadeElements = document.querySelectorAll('.fade-in');
 
-const observer = new IntersectionObserver(
+// ---- 3. ANIMASI FADE-IN SAAT SCROLL ----
+// Elemen dengan kelas "fade-in" akan muncul saat terlihat di layar
+
+// Buat IntersectionObserver untuk memantau elemen
+var observer = new IntersectionObserver(
   function (entries) {
     entries.forEach(function (entry) {
+      // Jika elemen sudah masuk area tampilan, tambahkan kelas "visible"
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+        observer.unobserve(entry.target); // Cukup sekali, tidak perlu pantau lagi
       }
     });
   },
-  { threshold: 0.10, rootMargin: '0px 0px -40px 0px' }
+  {
+    threshold: 0.15 // Muncul saat 15% elemen terlihat
+  }
 );
 
-fadeElements.forEach(function (el) { observer.observe(el); });
+// Pantau semua elemen dengan kelas "fade-in"
+document.querySelectorAll('.fade-in').forEach(function (el) {
+  observer.observe(el);
+});
 
-// ============================================================
-// 3. HIGHLIGHT LINK NAVBAR AKTIF SAAT SCROLL
-// ============================================================
-const sections = document.querySelectorAll('section[id]');
-const allLinks  = document.querySelectorAll('.nav-link');
 
-function updateActiveLink() {
-  let currentId = '';
-  sections.forEach(function (sec) {
-    if (sec.getBoundingClientRect().top <= 90) {
-      currentId = sec.getAttribute('id');
+// ---- 4. PENANGANAN GAMBAR GAGAL DIMUAT ----
+// Jika gambar tidak bisa dimuat, tampilkan teks fallback sederhana
+
+document.querySelectorAll('img').forEach(function (img) {
+  img.addEventListener('error', function () {
+    // Tambahkan kelas fallback ke elemen induk gambar
+    var parent = this.parentElement;
+    if (parent) {
+      parent.classList.add('img-fallback');
+    }
+    // Sembunyikan gambar yang rusak agar tidak tampil ikon rusak
+    this.style.display = 'none';
+  });
+});
+
+
+// ---- 5. NAVBAR AKTIF SAAT SCROLL ----
+// Tandai link navbar yang sesuai section yang sedang dilihat (opsional)
+
+window.addEventListener('scroll', function () {
+  var sections = document.querySelectorAll('section[id]');
+  var navbarHeight = document.getElementById('navbar').offsetHeight;
+  var scrollY = window.pageYOffset;
+
+  sections.forEach(function (section) {
+    var sectionTop    = section.offsetTop - navbarHeight - 20;
+    var sectionBottom = sectionTop + section.offsetHeight;
+    var id            = section.getAttribute('id');
+    var link          = document.querySelector('.nav-link[href="#' + id + '"]');
+
+    if (link) {
+      if (scrollY >= sectionTop && scrollY < sectionBottom) {
+        link.style.color = '#ffffff';
+        link.style.fontWeight = 'bold';
+      } else {
+        link.style.color = '';
+        link.style.fontWeight = '';
+      }
     }
   });
-  allLinks.forEach(function (link) {
-    link.classList.remove('active');
-    if (link.getAttribute('href') === '#' + currentId) {
-      link.classList.add('active');
-    }
-  });
-}
-
-window.addEventListener('scroll', updateActiveLink);
-updateActiveLink();
-
-// ============================================================
-// 4. NAVBAR SHADOW SAAT SCROLL
-// ============================================================
-const navbar = document.getElementById('navbar');
-if (navbar) {
-  window.addEventListener('scroll', function () {
-    navbar.style.boxShadow = window.scrollY > 20
-      ? '0 4px 24px rgba(0,0,0,0.22)'
-      : '';
-  });
-}
+});
