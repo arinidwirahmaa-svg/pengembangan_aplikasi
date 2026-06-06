@@ -6,840 +6,1104 @@
   <title>Pembelajaran Thaharah – FikihGO</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    /* ============================================================
-       LAYOUT LMS
-       ============================================================ */
-    .lms-wrap { display:flex; min-height:calc(100vh - 68px); background:var(--color-bg); }
+    /* ====================================================
+       Gaya khusus halaman belajar.html
+       ==================================================== */
 
-    /* ── SIDEBAR ── */
-    .lms-sb {
-      width:274px; flex-shrink:0;
-      background:var(--color-secondary);
-      display:flex; flex-direction:column;
-      position:sticky; top:68px;
-      height:calc(100vh - 68px);
-      overflow-y:auto;
-      scrollbar-width:thin;
-      scrollbar-color:rgba(255,255,255,.10) transparent;
-      z-index:10;
+    /* Layout utama: sidebar + konten */
+    .belajar-wrap {
+      display: flex;
+      min-height: calc(100vh - 60px);
+      max-width: 1300px;
+      margin: 0 auto;
     }
 
-    /* Header sidebar */
-    .sb-top { padding:18px 16px 12px; border-bottom:1px solid rgba(255,255,255,.07); }
-    .sb-top .lbl { font-size:.66rem; font-weight:700; text-transform:uppercase; letter-spacing:1.2px; color:rgba(255,255,255,.28); margin-bottom:2px; }
-    .sb-top .ttl { font-size:.88rem; font-weight:700; color:rgba(255,255,255,.76); }
-
-    /* Progress */
-    .sb-prog { padding:11px 16px; border-bottom:1px solid rgba(255,255,255,.07); }
-    .sp-row { display:flex; justify-content:space-between; font-size:.67rem; color:rgba(255,255,255,.34); margin-bottom:5px; }
-    .sp-track { height:4px; background:rgba(255,255,255,.10); border-radius:99px; overflow:hidden; }
-    .sp-fill  { height:100%; background:linear-gradient(90deg,var(--color-primary),#5EC7FF); border-radius:99px; transition:width .5s ease; }
-
-    /* Nav */
-    .sb-nav { padding:8px 0 24px; flex:1; }
-    .bab-wrap { margin-bottom:1px; }
-
-    .bab-btn {
-      display:flex; align-items:center; gap:7px; width:100%;
-      background:none; border:none; border-left:3px solid transparent;
-      color:rgba(255,255,255,.56); font-size:.78rem; font-weight:600;
-      padding:9px 12px 9px 13px; cursor:pointer; text-align:left;
-      transition:background var(--transition),color var(--transition),border-color var(--transition);
-      line-height:1.3;
+    /* ---- SIDEBAR ---- */
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      background-color: var(--color-secondary);
+      color: var(--color-accent);
+      position: sticky;
+      top: 60px;
+      height: calc(100vh - 60px);
+      overflow-y: auto;
+      scrollbar-width: thin;
     }
-    .bab-btn:hover { background:rgba(255,255,255,.05); color:#fff; }
-    .bab-btn.on { background:rgba(47,128,200,.20); border-left-color:var(--color-primary); color:#fff; }
 
-    .bn { flex-shrink:0; width:21px; height:21px; background:rgba(255,255,255,.08); border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:.64rem; font-weight:800; transition:background var(--transition); }
-    .bab-btn.on .bn { background:var(--color-primary); }
-    .bl { flex:1; }
-    .ba { font-size:.48rem; opacity:.34; transition:transform var(--transition); flex-shrink:0; }
-    .bab-btn.open .ba { transform:rotate(180deg); }
-
-    /* Subbab */
-    .sl { display:none; padding:1px 0 3px; }
-    .sl.open { display:block; }
-
-    .sb {
-      display:flex; align-items:center; width:100%;
-      background:none; border:none; color:rgba(255,255,255,.40);
-      font-size:.74rem; padding:6px 12px 6px 37px;
-      cursor:pointer; text-align:left; gap:5px;
-      transition:color var(--transition),background var(--transition);
-      position:relative;
+    .sidebar-title {
+      font-size: 0.9rem;
+      font-weight: bold;
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
     }
-    .sb::before { content:''; position:absolute; left:24px; width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,.14); }
-    .sb:hover { color:rgba(255,255,255,.76); }
-    .sb.on { color:#fff; font-weight:600; }
-    .sb.on::before { background:var(--color-primary); box-shadow:0 0 0 3px rgba(47,128,200,.20); }
-    .sb.done .ck { display:inline-flex !important; }
-    .ck { display:none !important; margin-left:auto; flex-shrink:0; width:13px; height:13px; background:#22C55E; border-radius:50%; align-items:center; justify-content:center; font-size:.50rem; color:#fff; font-weight:900; }
 
-    /* ── KONTEN ── */
-    .lms-ct { flex:1; min-width:0; display:flex; flex-direction:column; }
+    .bab-item {}
 
-    .ct-bar {
-      background:var(--color-bg-card); border-bottom:1px solid var(--color-border);
-      padding:10px 38px; display:flex; align-items:center; justify-content:space-between; gap:12px;
-      position:sticky; top:68px; z-index:9;
+    /* Baris bab – bisa diklik */
+    .bab-toggler {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: rgba(255,255,255,0.85);
+      border-left: 3px solid transparent;
+      transition: background 0.2s, border-color 0.2s;
+      user-select: none;
     }
-    .crumbs { display:flex; align-items:center; gap:4px; font-size:.72rem; color:var(--color-text-muted); flex-wrap:wrap; }
-    .cs { opacity:.28; }
-    .cc { color:var(--color-text-sub); font-weight:600; }
 
-    .mob-sb-btn {
-      display:none; align-items:center; gap:5px;
-      background:none; border:1px solid var(--color-border); border-radius:var(--radius-sm);
-      padding:6px 12px; font-size:.76rem; font-weight:600; color:var(--color-text-sub);
-      cursor:pointer; white-space:nowrap; transition:background var(--transition);
+    .bab-toggler:hover { background: rgba(255,255,255,0.08); }
+    .bab-toggler.aktif { border-left-color: var(--color-primary); color: #fff; }
+
+    .bab-toggler .chevron {
+      font-size: 0.7rem;
+      transition: transform 0.2s;
+      flex-shrink: 0;
     }
-    .mob-sb-btn:hover { background:var(--color-bg-alt); }
+    .bab-toggler.open .chevron { transform: rotate(90deg); }
 
-    /* Body */
-    .ct-body { padding:34px 46px 16px; max-width:860px; width:100%; }
+    /* Daftar subbab */
+    .subbab-list { display: none; }
+    .subbab-list.open { display: block; }
 
-    /* ── Komponen materi ── */
-    .c-tag { display:inline-block; background:var(--color-bg-alt); color:var(--color-primary); border:1px solid rgba(47,128,200,.22); border-radius:99px; padding:4px 13px; font-size:.68rem; font-weight:700; letter-spacing:.5px; text-transform:uppercase; margin-bottom:9px; }
-    .c-hdr { margin-bottom:22px; padding-bottom:18px; border-bottom:2px solid var(--color-border); }
-    .c-hdr h1 { font-size:clamp(1.25rem,2.5vw,1.85rem); color:var(--color-secondary); font-weight:800; line-height:1.2; letter-spacing:-.4px; }
+    .subbab-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 9px 20px 9px 38px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.7);
+      background: none;
+      border: none;
+      border-left: 3px solid transparent;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      line-height: 1.4;
+    }
+    .subbab-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .subbab-btn.aktif {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border-left-color: var(--color-primary);
+      font-weight: bold;
+    }
 
-    /* Ayat/Hadis */
-    .ayat { background:linear-gradient(135deg,#FFF8E7,#FEF3C7); border:1px solid rgba(240,165,0,.26); border-left:4px solid var(--color-gold); border-radius:0 var(--radius-md) var(--radius-md) 0; padding:14px 18px; margin-bottom:13px; }
-    .ayat-l { font-size:.66rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:#A07000; margin-bottom:6px; }
-    .ayat p { font-size:.90rem; color:#5A4000; line-height:1.75; font-style:italic; }
-    .ayat-s { font-size:.72rem; color:#A07000; font-weight:600; font-style:normal; margin-top:4px; }
+    /* ---- AREA KONTEN ---- */
+    .konten-area {
+      flex: 1;
+      padding: 40px 52px;
+      background-color: var(--color-bg);
+      overflow-y: auto;
+    }
 
-    /* Intro */
-    .intro { font-size:.96rem; color:var(--color-text-sub); line-height:1.82; margin-bottom:18px; padding:14px 18px; background:linear-gradient(135deg,#EFF6FF,#F7F4EE); border-left:4px solid var(--color-primary); border-radius:0 var(--radius-md) var(--radius-md) 0; }
+    /* Tombol toggle sidebar (mobile) */
+    .toggle-sidebar-btn {
+      display: none;
+      background-color: var(--color-primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 0.88rem;
+      margin: 16px 20px 0;
+    }
 
-    /* Paragraf */
-    .body-txt { color:var(--color-text-sub); line-height:1.84; margin-bottom:18px; font-size:.93rem; }
-    .body-txt p { margin-bottom:10px; }
-    .body-txt strong { color:var(--color-secondary); }
+    /* Link kembali */
+    .back-link {
+      display: inline-block;
+      color: var(--color-primary);
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+    .back-link:hover { text-decoration: underline; }
 
-    /* Sub-heading */
-    .mh { font-size:.98rem; font-weight:700; color:var(--color-secondary); margin:20px 0 9px; display:flex; align-items:center; gap:7px; }
-    .mh::after { content:''; flex:1; height:1px; background:var(--color-border); }
+    /* Header halaman */
+    .belajar-header {
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--color-border);
+    }
+    .belajar-header h1 {
+      font-size: 1.6rem;
+      color: var(--color-secondary);
+      margin-bottom: 8px;
+    }
+    .belajar-header p { font-size: 0.95rem; color: var(--color-text-sec); }
 
-    /* Info card */
-    .ic { background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:14px 18px; margin-bottom:14px; box-shadow:var(--shadow-sm); }
-    .ic-t { font-size:.70rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--color-primary); margin-bottom:9px; }
+    /* Panel materi (hanya 1 yang visible) */
+    .materi-panel { display: none; }
+    .materi-panel.aktif { display: block; }
 
-    /* List */
-    .ml { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:7px; }
-    .ml li { display:flex; align-items:flex-start; gap:8px; font-size:.87rem; color:var(--color-text-sub); line-height:1.58; }
-    .li { flex-shrink:0; width:18px; height:18px; background:var(--color-primary); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.56rem; font-weight:800; margin-top:1px; }
+    /* Judul materi */
+    .materi-h2 {
+      font-size: 1.45rem;
+      color: var(--color-secondary);
+      margin-bottom: 6px;
+    }
+    .materi-sub {
+      font-size: 1.1rem;
+      color: var(--color-primary);
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--color-border);
+    }
 
-    /* Langkah */
-    .steps { display:flex; flex-direction:column; gap:8px; margin-bottom:15px; }
-    .si { display:flex; align-items:flex-start; gap:11px; padding:11px 13px; background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-md); box-shadow:var(--shadow-sm); transition:transform var(--transition); }
-    .si:hover { transform:translateX(4px); }
-    .sn { flex-shrink:0; width:27px; height:27px; background:linear-gradient(135deg,var(--color-primary),var(--color-primary-dark)); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.74rem; font-weight:800; }
-    .st { font-size:.87rem; color:var(--color-text-sub); line-height:1.54; padding-top:3px; }
-    .st strong { color:var(--color-secondary); }
+    /* Teks */
+    .materi-panel p {
+      font-size: 0.95rem;
+      color: var(--color-text-sec);
+      line-height: 1.9;
+      margin-bottom: 14px;
+    }
 
-    /* Grid 2 col */
-    .g2 { display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-bottom:15px; }
-    .gc { background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:13px 15px; box-shadow:var(--shadow-sm); }
-    .gct { font-size:.77rem; font-weight:700; color:var(--color-secondary); margin-bottom:7px; }
+    /* Ayat / hadis */
+    .ayat-box {
+      background: var(--color-bg-section);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 14px 18px;
+      margin: 18px 0;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--color-text);
+    }
+    .ayat-box cite {
+      display: block;
+      margin-top: 6px;
+      font-style: normal;
+      font-size: 0.82rem;
+      color: var(--color-primary);
+      font-weight: bold;
+    }
 
-    /* Tabel najis */
-    .ntbl { width:100%; border-collapse:collapse; margin-bottom:16px; font-size:.83rem; border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shadow-sm); }
-    .ntbl thead th { background:linear-gradient(135deg,var(--color-secondary),#1A5FA0); color:#fff; padding:9px 12px; font-weight:700; text-align:left; font-size:.74rem; }
-    .ntbl tbody tr { border-bottom:1px solid var(--color-border); }
-    .ntbl tbody tr:last-child { border-bottom:none; }
-    .ntbl tbody tr:nth-child(even) { background:var(--color-bg-alt); }
-    .ntbl td { padding:10px 12px; color:var(--color-text-sub); vertical-align:top; }
-    .ntbl td:first-child { font-weight:600; color:var(--color-secondary); }
-    .badge { display:inline-block; border-radius:99px; padding:3px 9px; font-size:.67rem; font-weight:700; }
-    .br { background:#E8F5E9; color:#2E7D32; }
-    .bs { background:#FFF3E0; color:#E65100; }
-    .bb { background:#FFEBEE; color:#C62828; }
+    /* Daftar poin */
+    .poin-list {
+      list-style: none;
+      margin: 10px 0 16px 0;
+    }
+    .poin-list li {
+      padding: 5px 0 5px 24px;
+      position: relative;
+      font-size: 0.93rem;
+      color: var(--color-text-sec);
+      line-height: 1.6;
+    }
+    .poin-list li::before {
+      content: "•";
+      position: absolute;
+      left: 8px;
+      color: var(--color-primary);
+      font-weight: bold;
+    }
 
-    /* Ringkasan */
-    .rbox { background:linear-gradient(135deg,#EFF6FF,#E0ECFB); border:1px solid rgba(47,128,200,.17); border-radius:var(--radius-lg); padding:17px 22px; margin-top:22px; }
-    .rbox h3 { font-size:.74rem; font-weight:700; color:var(--color-primary); text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px; }
-    .rbox ul { display:flex; flex-direction:column; gap:5px; }
-    .rbox li { font-size:.84rem; color:var(--color-text-sub); display:flex; align-items:flex-start; gap:6px; }
-    .rbox li::before { content:'→'; color:var(--color-primary); font-weight:700; flex-shrink:0; }
+    /* ---- KARTU MEDIA (video / kuis / game) ---- */
+    .media-card {
+      border-radius: var(--radius);
+      margin: 28px 0;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .media-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+    .media-card-header.video  { background-color: #c0392b; }
+    .media-card-header.kuis   { background-color: #27ae60; }
+    .media-card-header.game   { background-color: #8e44ad; }
 
-    /* ── VIDEO ── */
-    .vid-sec { margin:22px 0; }
-    .vid-lbl { display:flex; align-items:center; gap:7px; font-size:.70rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--color-text-muted); margin-bottom:9px; }
-    .vid-lbl::after { content:''; flex:1; height:1px; background:var(--color-border); }
-    .vid-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .vid-grid.s1 { grid-template-columns:1fr; max-width:620px; }
-    .vid-card { border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--color-border); box-shadow:var(--shadow-md); background:#000; }
-    .vid-card .vt { background:var(--color-secondary); color:rgba(255,255,255,.82); font-size:.70rem; font-weight:600; padding:6px 11px; }
-    .ratio169 { position:relative; padding-bottom:56.25%; height:0; }
-    .ratio169 iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:none; display:block; }
+    /* Wrapper iframe – rasio 16:9 */
+    .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      background: #000;
+    }
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
 
-    /* ── QUIZ ── */
-    .quiz-blk { margin-top:24px; border-radius:var(--radius-lg); overflow:hidden; border:1px solid rgba(240,165,0,.28); box-shadow:var(--shadow-md); }
-    .quiz-h { display:flex; align-items:center; gap:9px; padding:11px 16px; background:linear-gradient(135deg,#A07000,#C89000); color:#fff; }
-    .qh-ic { width:29px; height:29px; background:rgba(255,255,255,.14); border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; font-size:.90rem; flex-shrink:0; }
-    .qh-tx h4 { font-size:.82rem; font-weight:700; }
-    .qh-tx p  { font-size:.67rem; opacity:.67; }
-    .qframe { position:relative; width:100%; height:620px; background:#fafafa; }
-    .qframe iframe { position:absolute; inset:0; width:100%; height:100%; border:none; display:block; }
+    /* Wrapper iframe kuis Google Form */
+    .kuis-wrap {
+      height: 520px;
+      background: #fff;
+    }
+    .kuis-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
 
-    /* ── GAME ── */
-    .game-blk { margin-top:14px; border-radius:var(--radius-lg); overflow:hidden; border:1px solid rgba(47,128,200,.20); box-shadow:var(--shadow-md); }
-    .game-h { display:flex; align-items:center; gap:9px; padding:11px 16px; background:linear-gradient(135deg,var(--color-secondary),#1A5FA0); color:#fff; }
-    .gh-ic { width:29px; height:29px; background:rgba(255,255,255,.11); border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; font-size:.90rem; flex-shrink:0; }
-    .gh-tx h4 { font-size:.82rem; font-weight:700; }
-    .gh-tx p  { font-size:.67rem; opacity:.62; }
-    .gframe { position:relative; width:100%; height:540px; background:#f0f4f8; }
-    .gframe iframe { position:absolute; inset:0; width:100%; height:100%; border:none; display:block; }
+    /* Tombol game (buka link di tab baru) */
+    .game-body {
+      background-color: var(--color-bg-section);
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .game-body p {
+      font-size: 0.9rem;
+      color: var(--color-text-sec);
+      margin-bottom: 16px;
+    }
+    .game-body .btn { margin: 0 auto; }
 
-    /* Embed footer */
-    .efoot { padding:8px 16px; background:var(--color-bg-card); border-top:1px solid var(--color-border); display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
-    .efoot span { font-size:.70rem; color:var(--color-text-muted); }
-    .efoot a { font-size:.72rem; font-weight:700; color:var(--color-primary); }
-    .efoot a:hover { text-decoration:underline; }
+    /* Beberapa video sekaligus */
+    .multi-video {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
 
-    /* ── NAV BAWAH ── */
-    .ct-nav { display:flex; align-items:center; justify-content:space-between; gap:11px; padding:18px 46px 30px; border-top:1px solid var(--color-border); background:var(--color-bg-card); }
-    .nb { display:flex; align-items:center; gap:8px; padding:9px 16px; border-radius:var(--radius-md); font-size:.81rem; font-weight:600; cursor:pointer; border:1px solid var(--color-border); background:#fff; color:var(--color-text-sub); transition:all var(--transition); }
-    .nb:hover:not(:disabled) { border-color:var(--color-primary); color:var(--color-primary); box-shadow:var(--shadow-sm); transform:translateY(-1px); }
-    .nb:disabled { opacity:.24; cursor:not-allowed; }
-    .nbl { display:flex; flex-direction:column; }
-    .nh  { font-size:.62rem; color:var(--color-text-muted); font-weight:400; }
-    .nt  { font-size:.78rem; font-weight:700; color:var(--color-text); }
-    .pdots { display:flex; align-items:center; gap:3px; flex-wrap:wrap; justify-content:center; }
-    .pd { width:6px; height:6px; border-radius:50%; background:var(--color-border); transition:background .28s,transform .28s; cursor:pointer; }
-    .pd.done   { background:#4CAF50; }
-    .pd.active { background:var(--color-primary); transform:scale(1.6); }
+    /* Navigasi bawah materi */
+    .materi-nav {
+      display: flex;
+      gap: 12px;
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--color-border);
+      flex-wrap: wrap;
+    }
 
-    /* ── MOBILE ── */
-    .sb-ov { display:none; position:fixed; inset:0; background:rgba(0,0,0,.42); z-index:149; }
-    @media (max-width:960px) {
-      .lms-sb { position:fixed; top:68px; left:0; bottom:0; height:calc(100vh - 68px); z-index:150; transform:translateX(-100%); transition:transform .28s cubic-bezier(.4,0,.2,1); }
-      .lms-sb.open { transform:translateX(0); }
-      .sb-ov.open { display:block; }
-      .mob-sb-btn { display:flex; }
-      .ct-body { padding:20px 16px 14px; }
-      .ct-bar { padding:9px 16px; }
-      .ct-nav { padding:14px 16px 24px; flex-wrap:wrap; }
-      .g2 { grid-template-columns:1fr; }
-      .vid-grid { grid-template-columns:1fr; }
-      .gframe { height:400px; }
-      .qframe { height:500px; }
+    /* Badge bab */
+    .bab-badge {
+      display: inline-block;
+      background-color: var(--color-primary);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 900px) {
+      .multi-video { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .belajar-wrap { flex-direction: column; }
+
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        display: none;
+      }
+      .sidebar.open { display: block; }
+
+      .konten-area { padding: 24px 18px; }
+
+      .toggle-sidebar-btn { display: block; }
     }
   </style>
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="index.html" class="nav-logo">
-        <span class="logo-icon">☽</span>Fikih<span class="logo-go">GO</span>
-      </a>
-      <a href="index.html" class="btn btn-outline"
-         style="font-size:.79rem;padding:7px 15px;color:rgba(255,255,255,.76);border-color:rgba(255,255,255,.22);">
-        ← Kembali
-      </a>
-    </div>
-  </nav>
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">FikihGO</a>
+    <ul class="nav-menu" style="display:flex">
+      <li><a href="index.html" class="nav-link">← Kembali ke Beranda</a></li>
+    </ul>
+  </div>
+</nav>
 
-  <div class="sb-ov" id="sb-ov"></div>
+<!-- Tombol toggle sidebar (mobile) -->
+<button class="toggle-sidebar-btn" id="toggleSidebar">☰ Daftar Bab</button>
 
-  <div class="lms-wrap">
+<!-- ==================== LAYOUT UTAMA ==================== -->
+<div class="belajar-wrap">
 
-    <!-- ==================== SIDEBAR ==================== -->
-    <aside class="lms-sb" id="lms-sb">
-      <div class="sb-top">
-        <div class="lbl">Materi Pembelajaran</div>
-        <div class="ttl">Thaharah – FikihGO</div>
+  <!-- ======== SIDEBAR ======== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-title">📚 Daftar Materi</div>
+
+    <!-- BAB 1 -->
+    <div class="bab-item">
+      <div class="bab-toggler" data-bab="bab1">
+        <span>Bab I – Thaharah</span><span class="chevron">▶</span>
       </div>
-      <div class="sb-prog">
-        <div class="sp-row"><span>Progres Belajar</span><span id="ptxt">0%</span></div>
-        <div class="sp-track"><div class="sp-fill" id="pfill" style="width:0%"></div></div>
-      </div>
-      <nav class="sb-nav">
-
-        <!-- BAB 1 -->
-        <div class="bab-wrap">
-          <button class="bab-btn on open" data-b="0" onclick="togB(this)">
-            <span class="bn">1</span><span class="bl">Thaharah (Bersuci)</span><span class="ba">▼</span>
-          </button>
-          <ul class="sl open" id="sl0">
-            <li><button class="sb on" data-i="0" onclick="go(0)"><span>Pengertian &amp; Dalil</span><span class="ck">✓</span></button></li>
-            <li><button class="sb"    data-i="1" onclick="go(1)"><span>Pentingnya Kebersihan</span><span class="ck">✓</span></button></li>
-            <li><button class="sb"    data-i="2" onclick="go(2)"><span>Tujuan Thaharah</span><span class="ck">✓</span></button></li>
-            <li><button class="sb"    data-i="3" onclick="go(3)"><span>Macam-Macam Thaharah</span><span class="ck">✓</span></button></li>
-            <li><button class="sb"    data-i="4" onclick="go(4)"><span>🎬 Yuk, Simak Videonya!</span><span class="ck">✓</span></button></li>
-            <li><button class="sb"    data-i="5" onclick="go(5)"><span>📝 Asah Pemahamanmu</span><span class="ck">✓</span></button></li>
-            <li><button class="sb"    data-i="6" onclick="go(6)"><span>🎮 Waktunya Bermain!</span><span class="ck">✓</span></button></li>
-          </ul>
-        </div>
-
-        <!-- BAB 2 -->
-        <div class="bab-wrap">
-          <button class="bab-btn" data-b="1" onclick="togB(this)">
-            <span class="bn">2</span><span class="bl">Wudhu, Mandi &amp; Tayamum</span><span class="ba">▼</span>
-          </button>
-          <ul class="sl" id="sl1">
-            <li><button class="sb" data-i="7"  onclick="go(7)"><span>Pengertian &amp; Dalil Wudhu</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="8"  onclick="go(8)"><span>Rukun &amp; Sunnah Wudhu</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="9"  onclick="go(9)"><span>Pembatal &amp; Hikmah Wudhu</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="10" onclick="go(10)"><span>🎬 Ruang Simak Video (Wudhu)</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="11" onclick="go(11)"><span>Mandi Wajib</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="12" onclick="go(12)"><span>🎬 Ruang Simak Video (Mandi Wajib)</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="13" onclick="go(13)"><span>Tayamum</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="14" onclick="go(14)"><span>🎬 Ruang Simak Video (Tayamum)</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="15" onclick="go(15)"><span>📝 Mari Mengingat Kembali</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="16" onclick="go(16)"><span>🎮 Pojok Game Hari Ini</span><span class="ck">✓</span></button></li>
-          </ul>
-        </div>
-
-        <!-- BAB 3 -->
-        <div class="bab-wrap">
-          <button class="bab-btn" data-b="2" onclick="togB(this)">
-            <span class="bn">3</span><span class="bl">Najis &amp; Cara Mensucikan</span><span class="ba">▼</span>
-          </button>
-          <ul class="sl" id="sl2">
-            <li><button class="sb" data-i="17" onclick="go(17)"><span>Pengertian Najis</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="18" onclick="go(18)"><span>Macam-Macam Najis</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="19" onclick="go(19)"><span>Cara Mensucikan &amp; Hikmah</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="20" onclick="go(20)"><span>🎬 Lihat dan Pelajari, Yuk!</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="21" onclick="go(21)"><span>📝 Mari Mengingat Kembali</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="22" onclick="go(22)"><span>🎮 Halo Detektif!</span><span class="ck">✓</span></button></li>
-          </ul>
-        </div>
-
-        <!-- BAB 4 -->
-        <div class="bab-wrap">
-          <button class="bab-btn" data-b="3" onclick="togB(this)">
-            <span class="bn">4</span><span class="bl">Macam-Macam Air</span><span class="ba">▼</span>
-          </button>
-          <ul class="sl" id="sl3">
-            <li><button class="sb" data-i="23" onclick="go(23)"><span>Air Suci &amp; Mensucikan</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="24" onclick="go(24)"><span>Air Suci tapi Tidak Mensucikan</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="25" onclick="go(25)"><span>Air Najis &amp; Ciri Air Bersih</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="26" onclick="go(26)"><span>Hemat Air &amp; Dalil</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="27" onclick="go(27)"><span>🎬 Tontonan Seru Hari Ini</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="28" onclick="go(28)"><span>📝 Seberapa Pahamkah Kamu?</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="29" onclick="go(29)"><span>🎮 Main Sambil Belajar!</span><span class="ck">✓</span></button></li>
-          </ul>
-        </div>
-
-        <!-- BAB 5 -->
-        <div class="bab-wrap">
-          <button class="bab-btn" data-b="4" onclick="togB(this)">
-            <span class="bn">5</span><span class="bl">Hikmah Thaharah</span><span class="ba">▼</span>
-          </button>
-          <ul class="sl" id="sl4">
-            <li><button class="sb" data-i="30" onclick="go(30)"><span>Hikmah Thaharah</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="31" onclick="go(31)"><span>Penerapan Sehari-hari</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="32" onclick="go(32)"><span>Sikap yang Dibiasakan</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="33" onclick="go(33)"><span>🎬 Mari Menonton Bersama</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="34" onclick="go(34)"><span>📝 Asah Pengetahuanmu</span><span class="ck">✓</span></button></li>
-            <li><button class="sb" data-i="35" onclick="go(35)"><span>🎮 Waktunya Bermain!</span><span class="ck">✓</span></button></li>
-          </ul>
-        </div>
-
-      </nav>
-    </aside>
-
-    <!-- ==================== KONTEN ==================== -->
-    <div class="lms-ct">
-      <div class="ct-bar">
-        <div class="crumbs" id="crumbs">
-          <span>FikihGO</span><span class="cs">›</span>
-          <span>Thaharah</span><span class="cs">›</span>
-          <span class="cc" id="cc">–</span>
-        </div>
-        <button class="mob-sb-btn" onclick="togSB()">☰ &nbsp;Daftar Materi</button>
-      </div>
-
-      <div class="ct-body" id="ct-body"></div>
-
-      <div class="ct-nav">
-        <button class="nb" id="btn-p" onclick="go(cur-1)" disabled>
-          <span>←</span>
-          <span class="nbl"><span class="nh">Sebelumnya</span><span class="nt" id="pt">–</span></span>
-        </button>
-        <div class="pdots" id="pdots"></div>
-        <button class="nb" id="btn-n" onclick="go(cur+1)">
-          <span class="nbl" style="text-align:right"><span class="nh">Berikutnya</span><span class="nt" id="nt">–</span></span>
-          <span>→</span>
-        </button>
+      <div class="subbab-list" id="subbab-bab1">
+        <button class="subbab-btn" data-id="1-1">A. Pengertian Thaharah</button>
+        <button class="subbab-btn" data-id="1-2">B. Pentingnya Kebersihan</button>
+        <button class="subbab-btn" data-id="1-3">C. Tujuan Thaharah</button>
+        <button class="subbab-btn" data-id="1-4">D. Macam-Macam Thaharah</button>
       </div>
     </div>
-  </div><!-- /lms-wrap -->
 
+    <!-- BAB 2 -->
+    <div class="bab-item">
+      <div class="bab-toggler" data-bab="bab2">
+        <span>Bab II – Wudhu, Mandi & Tayammum</span><span class="chevron">▶</span>
+      </div>
+      <div class="subbab-list" id="subbab-bab2">
+        <button class="subbab-btn" data-id="2-0">Pengertian Bersuci</button>
+        <button class="subbab-btn" data-id="2-1">A. Wudhu</button>
+        <button class="subbab-btn" data-id="2-2">B. Mandi Wajib</button>
+        <button class="subbab-btn" data-id="2-3">C. Tayammum</button>
+      </div>
+    </div>
 
-  <script>
-  /* ============================================================
-     HELPERS — bangun blok HTML berulang
-     ============================================================ */
+    <!-- BAB 3 -->
+    <div class="bab-item">
+      <div class="bab-toggler" data-bab="bab3">
+        <span>Bab III – Najis</span><span class="chevron">▶</span>
+      </div>
+      <div class="subbab-list" id="subbab-bab3">
+        <button class="subbab-btn" data-id="3-1">Pengertian Najis</button>
+        <button class="subbab-btn" data-id="3-2">Macam-Macam Najis</button>
+        <button class="subbab-btn" data-id="3-3">Cara Mensucikan Najis</button>
+      </div>
+    </div>
 
-  /* Satu video YouTube */
-  function vid(ytId, title) {
-    return '<div class="vid-card">'
-      + (title ? '<div class="vt">▶ ' + title + '</div>' : '')
-      + '<div class="ratio169"><iframe src="https://www.youtube.com/embed/' + ytId
-      + '?rel=0" title="' + (title||'Video') + '" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>';
+    <!-- BAB 4 -->
+    <div class="bab-item">
+      <div class="bab-toggler" data-bab="bab4">
+        <span>Bab IV – Macam-Macam Air</span><span class="chevron">▶</span>
+      </div>
+      <div class="subbab-list" id="subbab-bab4">
+        <button class="subbab-btn" data-id="4-1">Pengertian Air dalam Bersuci</button>
+        <button class="subbab-btn" data-id="4-2">Air Suci & Mensucikan</button>
+        <button class="subbab-btn" data-id="4-3">Air Suci tapi Tidak Mensucikan</button>
+        <button class="subbab-btn" data-id="4-4">Air Najis & Ciri Air Bersih</button>
+      </div>
+    </div>
+
+    <!-- BAB 5 -->
+    <div class="bab-item">
+      <div class="bab-toggler" data-bab="bab5">
+        <span>Bab V – Hikmah Thaharah</span><span class="chevron">▶</span>
+      </div>
+      <div class="subbab-list" id="subbab-bab5">
+        <button class="subbab-btn" data-id="5-1">Pengertian Hikmah Thaharah</button>
+        <button class="subbab-btn" data-id="5-2">Hikmah Thaharah</button>
+        <button class="subbab-btn" data-id="5-3">Penerapan & Sikap Muslim</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======== AREA KONTEN ======== -->
+  <main class="konten-area" id="kontenArea">
+
+    <!-- Header -->
+    <div class="belajar-header">
+      <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+      <h1>Pembelajaran Thaharah – FikihGO</h1>
+      <p>Materi thaharah disusun secara interaktif melalui teks, video, kuis, dan game edukatif untuk siswa Madrasah Ibtidaiyah.</p>
+    </div>
+
+    <!-- ================================================
+         PANEL MATERI
+         ================================================ -->
+
+    <!-- 1-1: Pengertian Thaharah -->
+    <div class="materi-panel aktif" id="panel-1-1">
+      <span class="bab-badge">BAB I – THAHARAH</span>
+      <h2 class="materi-h2">A. Pengertian Thaharah</h2>
+      <p>Thaharah artinya bersuci atau membersihkan diri dari hadas dan najis. Dalam agama Islam, kebersihan merupakan hal yang sangat penting. Seorang muslim harus menjaga kebersihan tubuh, pakaian, tempat ibadah, dan lingkungan di sekitarnya.</p>
+      <p>Allah SWT menyukai orang-orang yang menjaga kebersihan dan kesucian. Oleh karena itu, sebelum melaksanakan ibadah seperti shalat, membaca Al-Qur'an, atau tawaf, kita harus berada dalam keadaan suci.</p>
+      <p>Thaharah tidak hanya membuat tubuh bersih, tetapi juga membuat hati menjadi nyaman dan ibadah menjadi lebih khusyuk.</p>
+
+      <h3 class="materi-sub">Dalil Al-Qur'an</h3>
+      <div class="ayat-box">
+        "Sesungguhnya Allah menyukai orang-orang yang tobat dan menyukai orang-orang yang mensucikan diri."
+        <cite>(QS. Al-Baqarah: 222)</cite>
+      </div>
+      <div class="ayat-box">
+        "Wahai orang-orang yang beriman! Apabila kamu hendak melaksanakan shalat, maka basuhlah wajahmu dan tanganmu sampai siku, dan sapulah kepalamu, serta basuh kakimu sampai kedua mata kaki..."
+        <cite>(QS. Al-Ma'idah: 6)</cite>
+      </div>
+
+      <h3 class="materi-sub">Dalil Hadis</h3>
+      <div class="ayat-box">
+        "Kebersihan adalah sebagian dari iman."
+        <cite>(HR. Muslim)</cite>
+      </div>
+      <div class="ayat-box">
+        "Allah tidak menerima shalat tanpa bersuci."
+        <cite>(HR. Muslim)</cite>
+      </div>
+
+      <!-- VIDEO -->
+      <div class="media-card">
+        <div class="media-card-header video">🎬 Yuk, Simak Videonya!</div>
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/Klhq6IopK6A" allowfullscreen loading="lazy" title="Video Thaharah"></iframe>
+        </div>
+      </div>
+
+      <!-- KUIS -->
+      <div class="media-card">
+        <div class="media-card-header kuis">✏️ Asah Pemahamanmu!</div>
+        <div class="kuis-wrap">
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSehNAUYIMxuafZkWS5bGqTyeaCKiNdrfrdM0BO0wnCoPS0-sg/viewform?embedded=true" title="Kuis Bab 1"></iframe>
+        </div>
+      </div>
+
+      <!-- GAME -->
+      <div class="media-card">
+        <div class="media-card-header game">🎮 Waktunya Bermain!</div>
+        <div class="game-body">
+          <p>Biar makin paham, yuk selesaikan permainan berikut!</p>
+          <a href="https://gemini.google.com/share/a7ac30e4f9c0" target="_blank" class="btn btn-primary">Mulai Bermain 🕹️</a>
+        </div>
+      </div>
+
+      <div class="materi-nav">
+        <button class="btn btn-primary" onclick="pindah('1-2')">Materi Berikutnya →</button>
+      </div>
+    </div>
+
+    <!-- 1-2: Pentingnya Kebersihan -->
+    <div class="materi-panel" id="panel-1-2">
+      <span class="bab-badge">BAB I – THAHARAH</span>
+      <h2 class="materi-h2">B. Pentingnya Menjaga Kebersihan</h2>
+      <p>Menjaga kebersihan adalah kebiasaan baik yang harus dilakukan setiap hari. Anak yang terbiasa hidup bersih akan menjadi anak yang sehat, disiplin, dan disukai banyak orang.</p>
+      <h3 class="materi-sub">Contoh Menjaga Kebersihan</h3>
+      <ul class="poin-list">
+        <li>Mandi dua kali sehari</li>
+        <li>Menggosok gigi</li>
+        <li>Memakai pakaian bersih</li>
+        <li>Mencuci tangan sebelum makan</li>
+        <li>Membersihkan kamar tidur</li>
+        <li>Membuang sampah pada tempatnya</li>
+      </ul>
+      <div class="materi-nav">
+        <button class="btn btn-outline" style="color:var(--color-secondary);border-color:var(--color-secondary)" onclick="pindah('1-1')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="pindah('1-3')">Materi Berikutnya →</button>
+      </div>
+    </div>
+
+    <!-- 1-3: Tujuan Thaharah -->
+    <div class="materi-panel" id="panel-1-3">
+      <span class="bab-badge">BAB I – THAHARAH</span>
+      <h2 class="materi-h2">C. Tujuan Thaharah</h2>
+      <p>Thaharah memiliki tujuan yang sangat penting dalam kehidupan seorang muslim. Dengan menjaga kebersihan dan kesucian, seseorang akan lebih mudah menjalankan ibadah dan hidup sehat.</p>
+      <h3 class="materi-sub">1. Mensucikan Diri untuk Beribadah</h3>
+      <p>Sebelum melaksanakan ibadah seperti shalat dan membaca Al-Qur'an, seorang muslim harus berada dalam keadaan suci agar ibadah menjadi sah dan diterima oleh Allah SWT.</p>
+      <h3 class="materi-sub">2. Menjaga Kebersihan dan Kesehatan</h3>
+      <p>Tubuh yang bersih akan terasa nyaman dan terhindar dari penyakit. Islam mengajarkan umatnya untuk selalu hidup bersih agar sehat dan kuat dalam beraktivitas.</p>
+      <h3 class="materi-sub">3. Membiasakan Hidup Disiplin</h3>
+      <p>Thaharah mengajarkan kita untuk menjaga kebersihan setiap saat, seperti mandi teratur, mencuci tangan, dan membersihkan pakaian.</p>
+      <h3 class="materi-sub">4. Menumbuhkan Rasa Nyaman dan Percaya Diri</h3>
+      <p>Orang yang bersih akan merasa nyaman saat belajar, bermain, maupun beribadah. Teman-teman juga akan senang berada di dekat orang yang menjaga kebersihan.</p>
+      <h3 class="materi-sub">5. Mendekatkan Diri kepada Allah SWT</h3>
+      <p>Menjaga kebersihan merupakan salah satu bentuk ketaatan kepada Allah SWT. Dengan hidup bersih dan suci, hati menjadi lebih tenang dan ibadah terasa lebih khusyuk.</p>
+      <div class="materi-nav">
+        <button class="btn btn-outline" style="color:var(--color-secondary);border-color:var(--color-secondary)" onclick="pindah('1-2')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="pindah('1-4')">Materi Berikutnya →</button>
+      </div>
+    </div>
+
+    <!-- 1-4: Macam-Macam Thaharah -->
+    <div class="materi-panel" id="panel-1-4">
+      <span class="bab-badge">BAB I – THAHARAH</span>
+      <h2 class="materi-h2">D. Macam-Macam Thaharah</h2>
+      <p>Dalam Islam, thaharah dapat dilakukan dengan beberapa cara sesuai keadaan yang dialami seseorang.</p>
+
+      <h3 class="materi-sub">1. Wudhu</h3>
+      <p>Wudhu adalah membersihkan anggota tubuh tertentu menggunakan air suci untuk menghilangkan hadas kecil.</p>
+      <p><strong>Wudhu dilakukan sebelum:</strong></p>
+      <ul class="poin-list"><li>Shalat</li><li>Membaca Al-Qur'an</li><li>Tawaf</li></ul>
+      <p><strong>Contoh hadas kecil:</strong></p>
+      <ul class="poin-list"><li>Buang air kecil</li><li>Buang air besar</li><li>Kentut</li><li>Tidur nyenyak</li></ul>
+
+      <h3 class="materi-sub">2. Mandi Wajib</h3>
+      <p>Mandi wajib adalah mandi untuk menghilangkan hadas besar agar seseorang kembali dalam keadaan suci.</p>
+      <p><strong>Mandi wajib dilakukan setelah:</strong></p>
+      <ul class="poin-list"><li>Mimpi basah</li><li>Keluar mani</li><li>Selesai haid bagi perempuan</li></ul>
+
+      <h3 class="materi-sub">3. Tayammum</h3>
+      <p>Tayammum adalah bersuci menggunakan debu yang bersih sebagai pengganti wudhu atau mandi wajib.</p>
+      <p><strong>Tayammum boleh dilakukan apabila:</strong></p>
+      <ul class="poin-list"><li>Tidak ada air</li><li>Sedang sakit dan tidak boleh terkena air</li><li>Air sangat sulit ditemukan</li></ul>
+
+      <h3 class="materi-sub">4. Membersihkan Najis</h3>
+      <p>Selain bersuci dari hadas, seorang muslim juga harus membersihkan najis yang menempel pada tubuh, pakaian, atau tempat ibadah.</p>
+      <p><strong>Contoh najis:</strong></p>
+      <ul class="poin-list"><li>Air kencing</li><li>Darah</li><li>Kotoran hewan</li></ul>
+
+      <div class="materi-nav">
+        <button class="btn btn-outline" style="color:var(--color-secondary);border-color:var(--color-secondary)" onclick="pindah('1-3')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="pindah('2-0')">Lanjut ke Bab II →</button>
+      </div>
+    </div>
+
+    <!-- 2-0: Pengertian Bersuci -->
+    <div class="materi-panel" id="panel-2-0">
+      <span class="bab-badge">BAB II – WUDHU, MANDI WAJIB & TAYAMMUM</span>
+      <h2 class="materi-h2">Pengertian Bersuci</h2>
+      <p>Dalam Islam, seorang muslim harus menjaga kebersihan dan kesucian sebelum melaksanakan ibadah. Bersuci dilakukan untuk menghilangkan hadas kecil maupun hadas besar agar ibadah menjadi sah.</p>
+      <p>Cara bersuci dalam Islam dapat dilakukan dengan <strong>wudhu</strong>, <strong>mandi wajib</strong>, dan <strong>tayammum</strong>.</p>
+      <div class="materi-nav">
+        <button class="btn btn-outline" style="color:var(--color-secondary);border-color:var(--color-secondary)" onclick="pindah('1-4')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="pindah('2-1')">Materi Berikutnya →</button>
+      </div>
+    </div>
+
+    <!-- 2-1: Wudhu -->
+    <div class="materi-panel" id="panel-2-1">
+      <span class="bab-badge">BAB II – WUDHU, MANDI WAJIB & TAYAMMUM</span>
+      <h2 class="materi-h2">A. Wudhu</h2>
+
+      <h3 class="materi-sub">Pengertian Wudhu</h3>
+      <p>Wudhu adalah membersihkan anggota tubuh tertentu menggunakan air yang suci dan bersih untuk menghilangkan hadas kecil.</p>
+      <p><strong>Wudhu dilakukan sebelum:</strong></p>
+      <ul class="poin-list"><li>Shalat</li><li>Membaca Al-Qur'an</li><li>Tawaf</li></ul>
+
+      <h3 class="materi-sub">Dalil tentang Wudhu</h3>
+      <div class="ayat-box">
+        "Wahai orang-orang yang beriman! Apabila kamu hendak melaksanakan shalat, maka basuhlah wajahmu dan tanganmu sampai siku, dan sapulah kepalamu dan basuh kedua kakimu sampai kedua mata kaki."
+        <cite>(QS. Al-Ma'idah: 6)</cite>
+      </div>
+
+      <h3 class="materi-sub">Rukun Wudhu</h3>
+      <ul class="poin-list">
+        <li>Niat</li><li>Membasuh wajah</li><li>Membasuh kedua tangan sampai siku</li>
+        <li>Mengusap sebagian kepala</li><li>Membasuh kedua kaki sampai mata kaki</li><li>Tertib (berurutan)</li>
+      </ul>
+
+      <h3 class="materi-sub">Sunnah Wudhu</h3>
+      <ul class="poin-list">
+        <li>Membaca basmalah</li><li>Berkumur</li><li>Membersihkan hidung</li>
+        <li>Mendahulukan anggota tubuh sebelah kanan</li><li>Membaca doa setelah wudhu</li>
+      </ul>
+
+      <h3 class="materi-sub">Hal yang Membatalkan Wudhu</h3>
+      <ul class="poin-list">
+        <li>Buang air kecil</li><li>Buang air besar</li><li>Kentut</li>
+        <li>Tidur nyenyak</li><li>Hilang kesadaran</li>
+      </ul>
+
+      <h3 class="materi-sub">Hikmah Wudhu</h3>
+      <ul class="poin-list">
+        <li>Membersihkan tubuh dari kotoran</li><li>Menjaga kesehatan</li>
+        <li>Menenangkan hati</li><li>Membiasakan hidup bersih dan disiplin</li>
+      </ul>
+
+      <!-- 2 VIDEO -->
+      <div class="media-card">
+        <div class="media-card-header video">🎬 Ruang Simak Video</div>
+        <div class="multi-video">
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/IkNQvTjZ32c" allowfullscreen loading="lazy" title="Video Wudhu 1"></iframe>
+          </div>
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/nxrkDQExMqs" allowfullscreen loading="lazy" title="Video Wudhu 2"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="materi-nav">
+        <button class="btn btn-outline" style="color:var(--color-secondary);border-color:var(--color-secondary)" onclick="pindah('2-0')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="pindah('2-2')">Materi Berikutnya →</button>
+      </div>
+    </div>
+
+    <!-- 2-2: Mandi Wajib -->
+    <div class="materi-panel" id="panel-2-2">
+      <span class="bab-badge">BAB II – WUDHU, MANDI WAJIB & TAYAMMUM</span>
+      <h2 class="materi-h2">B. Mandi Wajib</h2>
+
+      <h3 class="materi-sub">Pengertian Mandi Wajib</h3>
+      <p>Mandi wajib adalah mandi untuk menghilangkan hadas besar agar seseorang kembali suci dan dapat melaksanakan ibadah. Mandi wajib berbeda dengan mandi biasa yang hanya membersihkan tubuh dari kotoran.</p>
+
+      <h3 class="materi-sub">Dalil tentang Mandi Wajib</h3>
+      <div class="ayat-box">
+        "Dan jika kamu junub, maka mandilah."
+        <cite>(QS. Al-Ma'idah: 6)</cite>
+      </div>
+
+      <h3 class="materi-sub">Penyebab Mandi Wajib</h3>
+      <ul class="poin-list">
+        <li>Mimpi basah</li><li>Keluar mani</li>
+        <li>Selesai haid bagi perempuan</li><li>Nifas setelah melahirkan</li>
+      </ul>
+
+      <h3 class="materi-sub">Cara Mandi Wajib</h3>
+      <ul class="poin-list">
+        <li>Niat mandi wajib</li><li>Membersihkan najis pada tubuh</li>
+        <li>Mengguyur seluruh tubuh menggunakan air bersih sampai rata</li>
+      </ul>
+
+      <h3 class="materi-sub">Hikmah Mandi Wajib</h3>
+      <ul class="poin-list">
+        <li>Membersihkan tubuh</li><li>Menyucikan diri sebelum ibadah</li>
+        <li>Membuat badan segar dan sehat</li><li>Melatih hidup bersih</li>
+      </ul>
+
+      <div class="media-card">
+        <div class="media-card-header video">🎬 Ruang Simak Video</div>
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/oD8BZrxiBJI" allowfullscreen loading="lazy" title="Video Mandi Wajib"></iframe>
+        </div>
+      </div>
+
+      <div class="materi-nav">
+        <button class="btn btn-outline" style="color:var(--color-secondary);border-color:var(--color-secondary)" onclick="pindah('2-1')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="pindah('2-3')">Materi Berikutnya →</button>
+      </div>
+    </div>
+
+    <!-- 2-3: Tayammum -->
+    <div class="materi-panel" id="panel-2-3">
+      <span class="bab-badge">BAB II – WUDHU, MANDI WAJIB & TAYAMMUM</span>
+      <h2 class="materi-h2">C. Tayammum</h2>
+
+      <h3 class="materi-sub">Pengertian Tayammum</h3>
+      <p>Tayammum adalah bersuci menggunakan debu yang bersih sebagai pengganti wudhu atau mandi wajib ketika tidak ada air atau tidak dapat menggunakan air. Islam memberikan kemudahan kepada umatnya agar tetap dapat beribadah dalam berbagai keadaan.</p>
+
+      <h3 class="materi-sub">Dalil tentang Tayammum</h3>
+      <div class="ayat-box">
+        "Jika kamu tidak memperoleh air, maka bertayammumlah dengan debu yang baik (suci)."
+        <cite>(QS. Al-Ma'idah: 6)</cite>
+      </div>
+
+      <h3 class="materi-sub">Sebab Tayammum</h3>
+      <ul class="poin-list">
+        <li>Tidak ada air</li><li>Sedang sakit dan tidak boleh terkena air</li><li>Air sulit ditemukan</li>
+      </ul>
+
+      <h3 class="materi-sub">Cara Tayammum</h3>
+      <ul class="poin-list">
+        <li>Niat</li><li>Menepukkan tangan ke debu bersih</li>
+        <li>Mengusap wajah</li><li>Mengusap kedua tangan</li>
+      </ul>
+
+      <div class="media-card">
+        <div class="media-card-header video">🎬 Ruang Simak Video</div>
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/Zvc5GSyW9Sw" allowfullscreen loading="lazy" title="Video Tayammum"></iframe>
+        </div>
+      </div>
+
+      <!-- KUIS BAB 2 -->
+      <div class="media-card">
+        <div class="media-card-header kuis">✏️ Mari Mengingat Kembali!</div>
+        <div class="kuis-wrap">
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdBVOSI9OnjHUd6Z1Jji6z5_-fcJlBAHve9VxSnR8JysYHJkQ/viewform?embedded=true" title="Kuis Bab 2"></iframe>
+        </div>
+      </div>
+
+      <!-- GAME BAB 2 -->
+      <div class="media-card">
+        <div class="media-card-header game">🎮 Pojok Game Hari Ini!</div>
+        <div class="game-body">
+          <p>Biar makin paham, yuk selesaikan tantangan game berikut!</p>
+          <a href="https://gemini.google.com/share/522e20ecbbbc" target="_blank" class="btn btn-primary">Mulai Bermain 🕹️</a>
+        </div>
+      </div>
+
+      <div class="materi-nav">
+        <button class="btn btn-outline" style="color:var(--color-secondary);border-color:var(--color-secondary)" onclick="pindah('2-2')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="pindah('3-1')">Lanjut ke Bab III →</button>
+      </div>
+    </div>
+
+    <!-- 3-1: Pengertian Najis -->
+    <div class="materi-panel" id="panel-3-1">
+      <span class="bab-badge">BAB III – NAJIS DAN CARA MENSUCIKANNYA</span>
+      <h2 class="materi-h2">Pengertian Najis</h2>
+      <p>Najis adalah kotoran yang membuat tubuh, pakaian, atau tempat menjadi tidak suci. Dalam agama Islam, seorang muslim harus menjaga kebersihan dan kesucian, terutama sebelum melaksanakan ibadah seperti shalat.</p>
+      <p>Jika tubuh atau pakaian terkena najis, maka najis tersebut harus dibersihkan terlebih dahulu agar ibadah menjadi sah. Islam mengajarkan umatnya untuk hidup bersih karena kebersihan merupakan bagian dari iman.</p>
+      <p>Najis dapat berasal dari manusia, hewan, maupun benda tertentu yang kotor. Dalam kehidupan sehari-hari, kita sering menemukan najis, seperti air kencing, darah, dan kotoran hewan.</p>
+      <div class="materi-nav">
+        <button class="btn btn-outline" style="color:var(--color-secondary);border-color:var(--color-secondary)" onclick="pindah('2-3')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="pindah('3-2')">Materi Berikutnya →</button>
+      </div>
+    </div>
+
+    <!-- 3-2: Macam-Macam Najis -->
+    <div class="materi-panel" id="panel-3-2">
+      <span class="bab-badge">BAB III – NAJIS DAN CARA MENSUCIKANNYA</span>
+      <h2 class="materi-h2">Macam-Macam Najis</h2>
+      <p>Najis dibagi menjadi tiga macam, yaitu najis ringan, najis sedang, dan najis berat.</p>
+
+      <h3 class="materi-sub">1. Najis Ringan (Mukhaffafah)</h3>
+      <p>Contohnya adalah air kencing bayi laki-laki yang belum makan atau minum selain ASI. Cara membersihkannya cukup dengan <strong>memercikkan air bersih</strong> pada bagian yang terkena najis.</p>
+
+      <h3 class="materi-sub">2. Najis Sedang (Mutawassithah)</h3>
+      <p>Najis ini paling sering ditemukan dalam kehidupan sehari-hari.</p>
+      <p><strong>Contoh:</strong></p>
+      <ul class="poin-list"><li>Air kencing</li><li>Darah</li><li>Kotoran manusia</li><li>Kotoran hewan</li></ul>
+      <p>Cara membersihkannya adalah dengan <strong>mencuci</strong> bagian yang terkena najis menggunakan air bersih sampai hilang warna, bau, dan kotorannya.</p>
+
+      <h3 class="materi-sub">3. Najis Berat (Mughalazah)</h3>
+      <p>Contohnya adalah air liur anjing dan babi. Cara membersihkannya lebih khusus, yaitu <strong>dicuci sebanyak tujuh kali</strong> dan salah satunya menggunakan tanah atau debu bersih.</p>
+
+      <div class="materi-nav">
+        <button class="btn btn-outline" style="color:var(--color-secondary);border-color:var(--color-secondary)" onclick="pindah('3-1')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="pindah('3-3')">Materi Berikutnya →</button>
+      </div>
+    </div>
+
+    <!-- 3-3: Cara Mensucikan Najis -->
+    <div class="materi-panel" id="panel-3-3">
+      <span class="bab-badge">BAB III – NAJIS DAN CARA MENSUCIKANNYA</span>
+      <h2 class="materi-h2">Cara Mensucikan Najis & Hikmahnya</h2>
+      <p>Najis harus dibersihkan agar tubuh, pakaian, dan tempat kembali suci. Membersihkan najis dilakukan dengan air bersih sampai benar-benar hilang kotoran, bau, dan warnanya.</p>
+      <h3 class="materi-sub">Contoh Cara Membersihkan</h3>
+      <ul class="poin-list">
+        <li>Baju terkena darah harus dicuci hingga bersih</li>
+        <li>Lantai terkena air kencing harus dipel menggunakan air</li>
+        <li>Sepatu yang terkena kotoran hewan harus dicuci bersih</li>
+      </ul>
+      <h3 class="materi-sub">Hikmah Menjaga Kebersihan dari Najis</h3>
+      <p>Menjaga diri dari najis memiliki banyak manfaat. Tubuh menjadi lebih sehat, lingkungan menjadi bersih, dan ibadah menjadi sah. Orang yang hidup bersih juga akan merasa nyaman dan disukai teman-temannya.</p>
+
+      <!-- 2 VIDEO -->
+      <div class="media-card">
+        <div class="media-card-header video">🎬 Lihat dan Pelajari, Yuk!</div>
+        <div class="multi-video">
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/g-sPqwKa0oE" allowfullscreen loading="lazy" title="Video Najis 1"></iframe>
+          </div>
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/YVW-gcf5DGU" allowfullscreen loading="lazy" title="Video Najis 2"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- KUIS BAB 3 -->
+      <div class="media-card">
+        <div class="media-card-header kuis">✏️ Mari Mengingat Kembali!</div>
+        <div class="kuis-wrap">
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeKpKKcAXpMNUGbL8cIB5_OeevL4lOi5FNhO_TjP3_c-xRxaA/viewform?embedded=true" title="Kuis Bab 3"></iframe>
+        </div>
+      </div>
+
+      <!-- GAME BAB 3 -->
+      <div class="media-card">
+        <div class="media-card-header game">🎮 Halo Detektif!</div>
+        <div class="game-body">
+          <p>Biar tambah paham, ayo mainkan game berikut!</p>
+          <a href="https://gemini.google.com/share/ec526f90f967" target="_blank" class="btn btn-primary">Mulai Bermain 🕹️</a>
+        </div>
+      </div>
+
+      <div class="materi-nav">
+        <button class="btn btn-outline" style="color:var(--color-secondary);border-color:var(--color-secondary)" onclick="pindah('3-2')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="pindah('4-1')">Lanjut ke Bab IV →</button>
+      </div>
+    </div>
+
+    <!-- 4-1: Pengertian Air -->
+    <div class="materi-panel" id="panel-4-1">
+      <span class="bab-badge">BAB IV – MACAM-MACAM AIR</span>
+      <h2 class="materi-h2">Pengertian Air dalam Bersuci</h2>
+      <p>Air merupakan alat utama untuk bersuci dalam agama Islam. Air digunakan untuk berwudhu, mandi wajib, dan membersihkan najis. Namun, tidak semua air dapat digunakan untuk bersuci. Oleh karena itu, kita perlu mengetahui macam-macam air dan kegunaannya.</p>
+      <p>Islam mengajarkan umatnya untuk menggunakan air yang bersih dan suci agar ibadah dapat dilakukan dengan baik dan sah.</p>
+      <div class="ayat-box">
+        "Dan Kami turunkan dari langit air yang suci."
+        <cite>(QS. Al-Furqan: 48)</cite>
+      </div>
+      <div class="materi-nav">
+        <button class="btn btn-outline" style="color:var(--color-secondary);border-color:var(--color-secondary)" onclick="pindah('3-3')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="pindah('4-2')">Materi Berikutnya →</button>
+      </div>
+    </div>
+
+    <!-- 4-2: Air Suci & Mensucikan -->
+    <div class="materi-panel" id="panel-4-2">
+      <span class="bab-badge">BAB IV – MACAM-MACAM AIR</span>
+      <h2 class="materi-h2">Air yang Suci dan Mensucikan</h2>
+      <p>Air suci dan mensucikan adalah air yang bersih dan dapat digunakan untuk bersuci. Air ini masih alami dan tidak berubah warna, bau, maupun rasanya.</p>
+      <h3 class="materi-sub">Contoh Air Suci dan Mensucikan</h3>
+      <ul class="poin-list">
+        <li>Air hujan</li><li>Air sumur</li><li>Air sungai</li>
+        <li>Air laut</li><li>Air danau</li><li>Air mata air</li>
+      </ul>
+      <h3 class="materi-sub">Dapat Digunakan untuk</h3>
+      <ul class="poin-list"><li>Wudhu</li><li>Mandi wajib</li><li>Membersihkan najis</li></ul>
+      <div class="materi-nav">
+        <button class="btn btn-outline" style="color:var(--color-secondary);border-color:var(--color-secondary)" onclick="pindah('4-1')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="pindah('4-3')">Materi Berikutnya →</button>
+      </div>
+    </div>
+
+    <!-- 4-3: Air Suci tapi Tidak Mensucikan -->
+    <div class="materi-panel" id="panel-4-3">
+      <span class="bab-badge">BAB IV – MACAM-MACAM AIR</span>
+      <h2 class="materi-h2">Air Suci tetapi Tidak Mensucikan</h2>
+      <p>Air ini sebenarnya bersih, tetapi tidak dapat digunakan untuk bersuci karena sudah berubah akibat tercampur sesuatu yang suci.</p>
+      <h3 class="materi-sub">Contoh</h3>
+      <ul class="poin-list"><li>Air teh</li><li>Air kopi</li><li>Air susu</li><li>Air sirup</li></ul>
+      <p>Air tersebut boleh diminum, tetapi tidak dapat digunakan untuk wudhu atau mandi wajib karena sudah berubah warna, rasa, atau baunya. Misalnya, air putih yang dicampur sirup menjadi merah dan manis — tetap bisa diminum, tetapi tidak boleh untuk bersuci.</p>
+      <div class="materi-nav">
+        <button class="btn btn-outline" style="color:var(--color-secondary);border-color:var(--color-secondary)" onclick="pindah('4-2')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="pindah('4-4')">Materi Berikutnya →</button>
+      </div>
+    </div>
+
+    <!-- 4-4: Air Najis & Ciri Air Bersih -->
+    <div class="materi-panel" id="panel-4-4">
+      <span class="bab-badge">BAB IV – MACAM-MACAM AIR</span>
+      <h2 class="materi-h2">Air Najis, Ciri Air Bersih & Hemat Air</h2>
+
+      <h3 class="materi-sub">Air Najis</h3>
+      <p>Air najis adalah air yang terkena najis sehingga tidak suci lagi dan tidak boleh digunakan untuk bersuci.</p>
+      <ul class="poin-list">
+        <li>Air yang terkena air kencing</li>
+        <li>Air yang terkena darah</li>
+        <li>Air yang tercampur kotoran hewan</li>
+      </ul>
+      <p>Air najis biasanya mengalami perubahan warna, bau, atau rasa. Contohnya, air di ember terkena kotoran tikus hingga berbau — air tersebut tidak boleh digunakan untuk wudhu.</p>
+
+      <h3 class="materi-sub">Ciri-Ciri Air Bersih</h3>
+      <ul class="poin-list">
+        <li>Tidak berbau</li><li>Tidak berubah warna</li>
+        <li>Tidak berubah rasa</li><li>Tidak kotor</li>
+      </ul>
+
+      <h3 class="materi-sub">Pentingnya Menghemat Air</h3>
+      <p>Walaupun air digunakan untuk bersuci, kita tidak boleh boros. Islam mengajarkan hidup hemat dan tidak berlebihan.</p>
+      <ul class="poin-list">
+        <li>Menutup keran setelah digunakan</li>
+        <li>Menggunakan air secukupnya saat wudhu</li>
+        <li>Tidak bermain-main dengan air</li>
+      </ul>
+
+      <!-- VIDEO BAB 4 -->
+      <div class="media-card">
+        <div class="media-card-header video">🎬 Tontonan Seru Hari Ini!</div>
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/oD8BZrxiBJI" allowfullscreen loading="lazy" title="Video Macam Air"></iframe>
+        </div>
+      </div>
+
+      <!-- KUIS BAB 4 -->
+      <div class="media-card">
+        <div class="media-card-header kuis">✏️ Seberapa Pahamkah Kamu?</div>
+        <div class="kuis-wrap">
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScgj8oCN8vIKdm07ciwG-l4Vf1yZhYORM7JFr9UAe-fYSF-2Q/viewform?embedded=true" title="Kuis Bab 4"></iframe>
+        </div>
+      </div>
+
+      <!-- GAME BAB 4 -->
+      <div class="media-card">
+        <div class="media-card-header game">🎮 Main Sambil Belajar!</div>
+        <div class="game-body">
+          <p>Yuk selesaikan tantangan di game ini!</p>
+          <a href="https://gemini.google.com/share/c374aa02184c" target="_blank" class="btn btn-primary">Mulai Bermain 🕹️</a>
+        </div>
+      </div>
+
+      <div class="materi-nav">
+        <button class="btn btn-outline" style="color:var(--color-secondary);border-color:var(--color-secondary)" onclick="pindah('4-3')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="pindah('5-1')">Lanjut ke Bab V →</button>
+      </div>
+    </div>
+
+    <!-- 5-1: Pengertian Hikmah -->
+    <div class="materi-panel" id="panel-5-1">
+      <span class="bab-badge">BAB V – HIKMAH THAHARAH</span>
+      <h2 class="materi-h2">Pengertian Hikmah Thaharah</h2>
+      <p>Thaharah atau bersuci bukan hanya membuat tubuh menjadi bersih, tetapi juga memiliki banyak manfaat dalam kehidupan sehari-hari. Dengan menjaga kebersihan dan kesucian, seorang muslim akan hidup lebih sehat, nyaman, dan disiplin.</p>
+      <p>Islam mengajarkan umatnya untuk selalu menjaga kebersihan karena kebersihan merupakan bagian dari iman. Oleh sebab itu, setiap muslim harus membiasakan hidup bersih sejak kecil.</p>
+      <div class="materi-nav">
+        <button class="btn btn-outline" style="color:var(--color-secondary);border-color:var(--color-secondary)" onclick="pindah('4-4')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="pindah('5-2')">Materi Berikutnya →</button>
+      </div>
+    </div>
+
+    <!-- 5-2: Hikmah Thaharah -->
+    <div class="materi-panel" id="panel-5-2">
+      <span class="bab-badge">BAB V – HIKMAH THAHARAH</span>
+      <h2 class="materi-h2">Hikmah Thaharah</h2>
+      <p>Menjaga kebersihan dan kesucian memiliki banyak hikmah atau manfaat.</p>
+
+      <h3 class="materi-sub">1. Tubuh Menjadi Bersih dan Sehat</h3>
+      <p>Tubuh yang bersih akan terhindar dari kuman dan penyakit. Rajin mandi, mencuci tangan, dan menjaga kebersihan pakaian membuat tubuh terasa segar dan nyaman.</p>
+
+      <h3 class="materi-sub">2. Ibadah Menjadi Sah</h3>
+      <p>Sebelum melaksanakan ibadah seperti shalat, seorang muslim harus berada dalam keadaan suci. Dengan bersuci, ibadah yang dilakukan menjadi sah dan lebih khusyuk.</p>
+
+      <h3 class="materi-sub">3. Membiasakan Hidup Disiplin</h3>
+      <p>Thaharah mengajarkan kita untuk hidup rapi dan teratur. Anak yang terbiasa menjaga kebersihan akan menjadi pribadi yang disiplin dan bertanggung jawab.</p>
+
+      <h3 class="materi-sub">4. Membuat Lingkungan Nyaman</h3>
+      <p>Lingkungan yang bersih membuat rumah, sekolah, dan tempat ibadah menjadi nyaman. Orang-orang juga akan senang berada di tempat yang bersih.</p>
+
+      <h3 class="materi-sub">5. Disukai Allah SWT</h3>
+      <p>Allah SWT menyukai orang-orang yang menjaga kebersihan dan kesucian. Oleh karena itu, hidup bersih termasuk perbuatan baik yang mendapat pahala.</p>
+
+      <div class="materi-nav">
+        <button class="btn btn-outline" style="color:var(--color-secondary);border-color:var(--color-secondary)" onclick="pindah('5-1')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="pindah('5-3')">Materi Berikutnya →</button>
+      </div>
+    </div>
+
+    <!-- 5-3: Penerapan & Sikap -->
+    <div class="materi-panel" id="panel-5-3">
+      <span class="bab-badge">BAB V – HIKMAH THAHARAH</span>
+      <h2 class="materi-h2">Penerapan Thaharah & Sikap Muslim</h2>
+
+      <h3 class="materi-sub">Penerapan Thaharah dalam Kehidupan Sehari-hari</h3>
+      <p>Menjaga kebersihan dapat dilakukan setiap hari dengan kebiasaan sederhana.</p>
+      <ul class="poin-list">
+        <li>Mandi secara teratur</li><li>Menggosok gigi</li><li>Memotong kuku</li>
+        <li>Mencuci tangan sebelum makan</li><li>Membersihkan kamar tidur</li>
+        <li>Membuang sampah pada tempatnya</li><li>Membersihkan pakaian yang kotor</li>
+      </ul>
+
+      <h3 class="materi-sub">Sikap yang Harus Dibiasakan</h3>
+      <p>Sebagai anak muslim, kita harus membiasakan diri untuk:</p>
+      <ul class="poin-list">
+        <li>Menjaga kebersihan tubuh</li>
+        <li>Menjaga kebersihan rumah dan sekolah</li>
+        <li>Tidak membuang sampah sembarangan</li>
+        <li>Rajin berwudhu sebelum shalat</li>
+        <li>Membantu orang tua membersihkan rumah</li>
+      </ul>
+
+      <!-- VIDEO BAB 5 -->
+      <div class="media-card">
+        <div class="media-card-header video">🎬 Mari Menonton Bersama!</div>
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/IkNQvTjZ32c" allowfullscreen loading="lazy" title="Video Hikmah Thaharah"></iframe>
+        </div>
+      </div>
+
+      <!-- KUIS BAB 5 -->
+      <div class="media-card">
+        <div class="media-card-header kuis">✏️ Asah Pengetahuanmu!</div>
+        <div class="kuis-wrap">
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfv8fYGJrJTFZoLjf7cDjjpFhgXcuGE5jEG7b_bqG0gH9LxCA/viewform?embedded=true" title="Kuis Bab 5"></iframe>
+        </div>
+      </div>
+
+      <!-- GAME BAB 5 -->
+      <div class="media-card">
+        <div class="media-card-header game">🎮 Waktunya Bermain!</div>
+        <div class="game-body">
+          <p>Yuk mainkan game penutup ini untuk mengulang semua materi!</p>
+          <a href="https://gemini.google.com/share/f79c06fbdc7f" target="_blank" class="btn btn-primary">Mulai Bermain 🕹️</a>
+        </div>
+      </div>
+
+      <div class="materi-nav">
+        <button class="btn btn-outline" style="color:var(--color-secondary);border-color:var(--color-secondary)" onclick="pindah('5-2')">← Sebelumnya</button>
+        <a href="index.html" class="btn btn-primary">🏠 Kembali ke Beranda</a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <p class="footer-nama"><strong>FikihGO</strong> – Kelompok 3 – Asysafi'iyah</p>
+    <p class="footer-kelas">Kelas D / PAI &nbsp;|&nbsp; Tahun 2026</p>
+    <p class="footer-catatan">Media pembelajaran ini dibuat untuk memenuhi tugas mata kuliah Pengembangan Aplikasi Pembelajaran PAI UMY Tahun 2026.</p>
+  </div>
+</footer>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+  // =====================================================
+  // Peta navigasi: ID materi → ID tombol subbab di sidebar
+  // =====================================================
+  var peta = {
+    '1-1': { bab: 'bab1' }, '1-2': { bab: 'bab1' },
+    '1-3': { bab: 'bab1' }, '1-4': { bab: 'bab1' },
+    '2-0': { bab: 'bab2' }, '2-1': { bab: 'bab2' },
+    '2-2': { bab: 'bab2' }, '2-3': { bab: 'bab2' },
+    '3-1': { bab: 'bab3' }, '3-2': { bab: 'bab3' }, '3-3': { bab: 'bab3' },
+    '4-1': { bab: 'bab4' }, '4-2': { bab: 'bab4' },
+    '4-3': { bab: 'bab4' }, '4-4': { bab: 'bab4' },
+    '5-1': { bab: 'bab5' }, '5-2': { bab: 'bab5' }, '5-3': { bab: 'bab5' }
+  };
+
+  var idAktif = '1-1'; // materi yang sedang tampil
+
+  // ---- Tampilkan materi berdasarkan ID ----
+  function pindah(id) {
+    // Sembunyikan panel lama
+    var panelLama = document.getElementById('panel-' + idAktif);
+    if (panelLama) panelLama.classList.remove('aktif');
+
+    // Tampilkan panel baru
+    var panelBaru = document.getElementById('panel-' + id);
+    if (!panelBaru) return;
+    panelBaru.classList.add('aktif');
+    idAktif = id;
+
+    // Perbarui highlight di sidebar
+    perbaruiSidebar(id);
+
+    // Scroll ke atas area konten
+    document.getElementById('kontenArea').scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  /* Seksi video (label + grid) — arr = [{id, title}] */
-  function vidSec(arr) {
-    var inner = arr.map(function(v){ return vid(v.id, v.title); }).join('');
-    return '<div class="vid-sec"><div class="vid-lbl">🎬 Video Pembelajaran</div>'
-      + '<div class="vid-grid' + (arr.length === 1 ? ' s1' : '') + '">' + inner + '</div></div>';
-  }
+  // ---- Perbarui tampilan aktif di sidebar ----
+  function perbaruiSidebar(id) {
+    var info = peta[id];
+    if (!info) return;
 
-  /* Quiz Google Forms */
-  function quiz(embedUrl, directUrl, label) {
-    return '<div class="quiz-blk">'
-      + '<div class="quiz-h"><div class="qh-ic">📝</div><div class="qh-tx"><h4>' + (label||'Asah Pemahamanmu') + '</h4><p>Jawab soal-soal berikut untuk menguji pemahamanmu</p></div></div>'
-      + '<div class="qframe"><iframe src="' + embedUrl + '" title="Quiz" loading="lazy"></iframe></div>'
-      + '<div class="efoot"><span>⚡ Quiz tidak tampil?</span><a href="' + (directUrl||embedUrl) + '" target="_blank" rel="noopener">📎 Buka Quiz di Tab Baru →</a></div>'
-      + '</div>';
-  }
+    // Hapus semua status aktif
+    document.querySelectorAll('.subbab-btn').forEach(function(b){ b.classList.remove('aktif'); });
+    document.querySelectorAll('.bab-toggler').forEach(function(b){ b.classList.remove('aktif'); });
 
-  /* Game Gemini */
-  function game(url, label) {
-    return '<div class="game-blk">'
-      + '<div class="game-h"><div class="gh-ic">🎮</div><div class="gh-tx"><h4>' + (label||'Waktunya Bermain!') + '</h4><p>Uji pemahamanmu lewat permainan seru berikut ini</p></div></div>'
-      + '<div class="gframe"><iframe src="' + url + '" title="Game" allow="accelerometer;clipboard-write;encrypted-media" allowfullscreen loading="lazy"></iframe></div>'
-      + '<div class="efoot"><span>⚡ Game tidak tampil?</span><a href="' + url + '" target="_blank" rel="noopener">🔗 Buka Game di Tab Baru →</a></div>'
-      + '</div>';
-  }
-
-
-  /* ============================================================
-     DATA MATERI — 36 subbab persis dari BAB_I_PAP.docx
-     ============================================================ */
-  var M = [
-
-    /* ═══════════ BAB 1 ═══════════ */
-    { b:0, tag:'Bab 1 · Thaharah (Bersuci)', j:'Pengertian & Dalil Thaharah', h:
-      '<p class="intro">Thaharah artinya bersuci atau membersihkan diri dari hadas dan najis. Dalam agama Islam, kebersihan merupakan hal yang sangat penting. Seorang muslim harus menjaga kebersihan tubuh, pakaian, tempat ibadah, dan lingkungan di sekitarnya.</p>'
-      + '<div class="body-txt"><p>Allah SWT menyukai orang-orang yang menjaga kebersihan dan kesucian. Oleh karena itu, sebelum melaksanakan ibadah seperti shalat, membaca Al-Qur\'an, atau tawaf, kita harus berada dalam keadaan suci.</p><p>Thaharah tidak hanya membuat tubuh bersih, tetapi juga membuat hati menjadi nyaman dan ibadah menjadi lebih <strong>khusyuk</strong>.</p></div>'
-      + '<h3 class="mh">📖 Dalil Al-Qur\'an</h3>'
-      + '<div class="ayat"><div class="ayat-l">📜 QS. Al-Baqarah: 222</div><p>"Sesungguhnya Allah menyukai orang-orang yang tobat dan menyukai orang-orang yang mensucikan diri."</p><div class="ayat-s">(QS. Al-Baqarah: 222)</div></div>'
-      + '<div class="ayat"><div class="ayat-l">📜 QS. Al-Ma\'idah: 6</div><p>"Wahai orang-orang yang beriman! Apabila kamu hendak melaksanakan shalat, maka basuhlah wajahmu dan tanganmu sampai siku, dan sapulah kepalamu, serta basuh kakimu sampai kedua mata kaki..."</p><div class="ayat-s">(QS. Al-Ma\'idah: 6)</div></div>'
-      + '<h3 class="mh">📜 Hadis Nabi SAW</h3>'
-      + '<div class="ayat"><div class="ayat-l">🕌 HR. Muslim</div><p>"Kebersihan adalah sebagian dari iman."</p><div class="ayat-s">(HR. Muslim)</div></div>'
-      + '<div class="ayat"><div class="ayat-l">🕌 HR. Muslim</div><p>"Allah tidak menerima shalat tanpa bersuci."</p><div class="ayat-s">(HR. Muslim)</div></div>'
-      + '<div class="rbox"><h3>💡 Poin Kunci</h3><ul><li>Thaharah = bersuci dari hadas dan najis.</li><li>Allah mencintai orang yang mensucikan diri (QS. Al-Baqarah: 222).</li><li>Shalat tanpa bersuci tidak diterima Allah SWT (HR. Muslim).</li></ul></div>'
-    },
-
-    { b:0, tag:'Bab 1 · Thaharah (Bersuci)', j:'Pentingnya Menjaga Kebersihan', h:
-      '<p class="intro">Menjaga kebersihan adalah kebiasaan baik yang harus dilakukan setiap hari. Anak yang terbiasa hidup bersih akan menjadi anak yang sehat, disiplin, dan disukai banyak orang.</p>'
-      + '<h3 class="mh">🧹 Contoh Menjaga Kebersihan</h3>'
-      + '<div class="g2">'
-      + '<div class="gc"><div class="gct">🏠 Di Rumah & Pribadi</div><ul class="ml"><li><span class="li">✓</span><span>Mandi dua kali sehari</span></li><li><span class="li">✓</span><span>Menggosok gigi</span></li><li><span class="li">✓</span><span>Memakai pakaian bersih</span></li><li><span class="li">✓</span><span>Membersihkan kamar tidur</span></li></ul></div>'
-      + '<div class="gc"><div class="gct">🌳 Di Lingkungan</div><ul class="ml"><li><span class="li">✓</span><span>Mencuci tangan sebelum makan</span></li><li><span class="li">✓</span><span>Membuang sampah pada tempatnya</span></li><li><span class="li">✓</span><span>Menjaga kebersihan sekolah</span></li></ul></div>'
-      + '</div>'
-      + '<div class="rbox"><h3>💡 Poin Kunci</h3><ul><li>Anak bersih = sehat, disiplin, dan disukai banyak orang.</li><li>Kebersihan dimulai dari diri sendiri setiap hari.</li></ul></div>'
-    },
-
-    { b:0, tag:'Bab 1 · Thaharah (Bersuci)', j:'Tujuan Thaharah', h:
-      '<p class="intro">Thaharah memiliki tujuan yang sangat penting dalam kehidupan seorang muslim. Dengan menjaga kebersihan dan kesucian, seseorang akan lebih mudah menjalankan ibadah dan hidup sehat.</p>'
-      + '<h3 class="mh">🎯 5 Tujuan Thaharah</h3>'
-      + '<div class="steps">'
-      + '<div class="si"><div class="sn">1</div><div class="st"><strong>Mensucikan Diri untuk Beribadah</strong><br>Sebelum shalat dan membaca Al-Qur\'an, seorang muslim harus suci agar ibadah sah dan diterima oleh Allah SWT.</div></div>'
-      + '<div class="si"><div class="sn">2</div><div class="st"><strong>Menjaga Kebersihan dan Kesehatan</strong><br>Tubuh yang bersih terasa nyaman dan terhindar dari penyakit. Islam mengajarkan hidup bersih agar sehat dan kuat beraktivitas.</div></div>'
-      + '<div class="si"><div class="sn">3</div><div class="st"><strong>Membiasakan Hidup Disiplin</strong><br>Thaharah mengajarkan menjaga kebersihan setiap saat: mandi teratur, mencuci tangan, membersihkan pakaian.</div></div>'
-      + '<div class="si"><div class="sn">4</div><div class="st"><strong>Menumbuhkan Rasa Nyaman dan Percaya Diri</strong><br>Orang yang bersih merasa nyaman saat belajar, bermain, maupun beribadah. Teman-teman juga senang berada di dekatnya.</div></div>'
-      + '<div class="si"><div class="sn">5</div><div class="st"><strong>Mendekatkan Diri kepada Allah SWT</strong><br>Menjaga kebersihan adalah bentuk ketaatan. Dengan hidup bersih dan suci, hati lebih tenang dan ibadah lebih khusyuk.</div></div>'
-      + '</div>'
-      + '<div class="rbox"><h3>💡 Poin Kunci</h3><ul><li>5 tujuan: ibadah sah, sehat, disiplin, nyaman percaya diri, dekat Allah.</li></ul></div>'
-    },
-
-    { b:0, tag:'Bab 1 · Thaharah (Bersuci)', j:'Macam-Macam Thaharah', h:
-      '<p class="intro">Dalam Islam, thaharah atau bersuci dapat dilakukan dengan <strong>empat cara</strong> sesuai keadaan yang dialami seseorang.</p>'
-      + '<div class="g2">'
-      + '<div class="gc"><div class="gct">💧 1. Wudhu</div><p style="font-size:.84rem;color:var(--color-text-sub);margin-bottom:7px;">Membersihkan anggota tubuh tertentu dengan air suci untuk menghilangkan hadas kecil.</p><ul class="ml"><li><span class="li">→</span><span>Sebelum: shalat, baca Al-Qur\'an, tawaf</span></li><li><span class="li">!</span><span>Hadas kecil: buang air kecil/besar, kentut, tidur nyenyak</span></li></ul></div>'
-      + '<div class="gc"><div class="gct">🚿 2. Mandi Wajib</div><p style="font-size:.84rem;color:var(--color-text-sub);margin-bottom:7px;">Mandi untuk menghilangkan hadas besar agar kembali suci.</p><ul class="ml"><li><span class="li">!</span><span>Setelah: mimpi basah, keluar mani, selesai haid</span></li></ul></div>'
-      + '<div class="gc"><div class="gct">🤲 3. Tayammum</div><p style="font-size:.84rem;color:var(--color-text-sub);margin-bottom:7px;">Bersuci dengan debu bersih pengganti wudhu/mandi wajib.</p><ul class="ml"><li><span class="li">→</span><span>Boleh jika tidak ada air atau sedang sakit</span></li></ul></div>'
-      + '<div class="gc"><div class="gct">🧼 4. Membersihkan Najis</div><p style="font-size:.84rem;color:var(--color-text-sub);margin-bottom:7px;">Menyucikan najis dari tubuh, pakaian, atau tempat ibadah.</p><ul class="ml"><li><span class="li">✗</span><span>Contoh najis: air kencing, darah, kotoran hewan</span></li></ul></div>'
-      + '</div>'
-      + '<div class="rbox"><h3>💡 Rangkuman Bab 1</h3><ul><li>4 macam thaharah: Wudhu, Mandi Wajib, Tayamum, Membersihkan Najis.</li><li>Setiap cara memiliki syarat dan kondisi penggunaan masing-masing.</li></ul></div>'
-    },
-
-    /* Bab 1 — Video */
-    { b:0, tag:'Bab 1 · Yuk, Simak Videonya!', j:'🎬 Yuk, Simak Videonya!',
-      h: '<p class="intro">Klik tombol di bawah untuk melihat video pembelajaran hari ini.</p>'
-        + vidSec([{id:'Klhq6IopK6A', title:'Panduan Lengkap Thaharah'}])
-    },
-
-    /* Bab 1 — Quiz */
-    { b:0, tag:'Bab 1 · Asah Pemahamanmu', j:'📝 Asah Pemahamanmu',
-      h: '<p class="intro">Setelah menonton, mari menjawab pertanyaan seru di bawah ini!</p>'
-        + quiz(
-            'https://docs.google.com/forms/d/e/1FAIpQLSehNAUYIMxuafZkWS5bGqTyeaCKiNdrfrdM0BO0wnCoPS0-sg/viewform?embedded=true',
-            'https://docs.google.com/forms/d/e/1FAIpQLSehNAUYIMxuafZkWS5bGqTyeaCKiNdrfrdM0BO0wnCoPS0-sg/viewform',
-            'Asah Pemahamanmu'
-          )
-    },
-
-    /* Bab 1 — Game */
-    { b:0, tag:'Bab 1 · Waktunya Bermain!', j:'🎮 Waktunya Bermain!',
-      h: '<p class="intro">Biar makin paham, yuk selesaikan permainan berikut!</p>'
-        + game('https://gemini.google.com/share/a7ac30e4f9c0', 'Waktunya Bermain!')
-    },
-
-    /* ═══════════ BAB 2 ═══════════ */
-    { b:1, tag:'Bab 2 · Wudhu, Mandi Wajib & Tayamum', j:'Pengertian & Dalil Wudhu', h:
-      '<p class="intro"><strong>Wudhu</strong> adalah membersihkan anggota tubuh tertentu menggunakan air yang suci dan bersih untuk menghilangkan hadas kecil. Dengan berwudhu, tubuh menjadi bersih dan segar sehingga kita lebih siap beribadah kepada Allah SWT.</p>'
-      + '<div class="ayat"><div class="ayat-l">📜 Dalil Wudhu — QS. Al-Ma\'idah: 6</div><p>"Wahai orang-orang yang beriman! Apabila kamu hendak melaksanakan shalat, maka basuhlah wajahmu dan tanganmu sampai siku, dan sapulah kepalamu dan basuh kedua kakimu sampai kedua mata kaki."</p><div class="ayat-s">(QS. Al-Ma\'idah: 6)</div></div>'
-      + '<div class="ic"><div class="ic-t">📌 Kapan Wajib Berwudhu?</div><ul class="ml"><li><span class="li">→</span><span>Sebelum melaksanakan shalat</span></li><li><span class="li">→</span><span>Sebelum membaca atau menyentuh Al-Qur\'an</span></li><li><span class="li">→</span><span>Sebelum tawaf (mengelilingi Ka\'bah)</span></li></ul></div>'
-      + '<div class="rbox"><h3>💡 Poin Kunci</h3><ul><li>Wudhu = bersuci dengan air untuk menghilangkan hadas kecil.</li><li>Diperintahkan langsung dalam QS. Al-Ma\'idah: 6.</li></ul></div>'
-    },
-
-    { b:1, tag:'Bab 2 · Wudhu, Mandi Wajib & Tayamum', j:'Rukun & Sunnah Wudhu', h:
-      '<p class="intro"><strong>Rukun wudhu</strong> adalah bagian yang wajib dilakukan. Jika salah satu ditinggalkan, wudhu tidak sah. Ada juga <strong>sunnah wudhu</strong> yang dianjurkan untuk mendapatkan pahala lebih.</p>'
-      + '<h3 class="mh">📋 6 Rukun Wudhu (Wajib & Berurutan)</h3>'
-      + '<div class="steps">'
-      + '<div class="si"><div class="sn">1</div><div class="st"><strong>Niat</strong> — Berniat dalam hati berwudhu karena Allah Ta\'ala.</div></div>'
-      + '<div class="si"><div class="sn">2</div><div class="st"><strong>Membasuh wajah</strong> — Seluruh wajah dari dahi ke dagu, telinga kanan ke kiri.</div></div>'
-      + '<div class="si"><div class="sn">3</div><div class="st"><strong>Membasuh kedua tangan sampai siku</strong> — Dimulai tangan kanan, lalu kiri.</div></div>'
-      + '<div class="si"><div class="sn">4</div><div class="st"><strong>Mengusap sebagian kepala</strong> — Dengan tangan yang basah.</div></div>'
-      + '<div class="si"><div class="sn">5</div><div class="st"><strong>Membasuh kaki sampai mata kaki</strong> — Dimulai kaki kanan, lalu kiri.</div></div>'
-      + '<div class="si"><div class="sn">6</div><div class="st"><strong>Tertib (berurutan)</strong> — Semua langkah dikerjakan dari 1 sampai 5 secara urut.</div></div>'
-      + '</div>'
-      + '<h3 class="mh">⭐ Sunnah Wudhu (Dianjurkan)</h3>'
-      + '<div class="ic"><div class="ic-t">Amalan Sunnah Saat Wudhu</div><ul class="ml"><li><span class="li">☽</span><span>Membaca <strong>basmalah</strong> sebelum mulai</span></li><li><span class="li">☽</span><span><strong>Berkumur</strong> — memasukkan air dalam mulut dan memutarnya</span></li><li><span class="li">☽</span><span><strong>Membersihkan hidung</strong> — menghirup air dan mengeluarkannya</span></li><li><span class="li">☽</span><span><strong>Mendahulukan anggota tubuh sebelah kanan</strong></span></li><li><span class="li">☽</span><span><strong>Membaca doa</strong> setelah selesai wudhu</span></li></ul></div>'
-      + '<div class="rbox"><h3>💡 Hafalkan!</h3><ul><li>Rukun = wajib; jika ditinggalkan, wudhu batal.</li><li>Niat → Wajah → Tangan (s/d siku) → Kepala → Kaki → Tertib.</li><li>Sunnah = dianjurkan; tidak dilakukan tetap sah.</li></ul></div>'
-    },
-
-    { b:1, tag:'Bab 2 · Wudhu, Mandi Wajib & Tayamum', j:'Hal Membatalkan Wudhu & Hikmahnya', h:
-      '<p class="intro">Wudhu bisa menjadi batal karena beberapa sebab. Jika batal, kita harus wudhu kembali sebelum shalat. Wudhu juga memiliki banyak manfaat dalam kehidupan.</p>'
-      + '<h3 class="mh">🚫 Hal yang Membatalkan Wudhu</h3>'
-      + '<div class="ic"><div class="ic-t">❌ Penyebab Batal Wudhu</div><ul class="ml"><li><span class="li">!</span><span>Buang air kecil</span></li><li><span class="li">!</span><span>Buang air besar</span></li><li><span class="li">!</span><span>Kentut</span></li><li><span class="li">!</span><span>Tidur nyenyak (menghilangkan kesadaran)</span></li><li><span class="li">!</span><span>Hilang kesadaran (pingsan atau mabuk)</span></li></ul></div>'
-      + '<h3 class="mh">✨ Hikmah Wudhu</h3>'
-      + '<div class="g2"><div class="gc"><div class="gct">🏥 Manfaat Fisik</div><ul class="ml"><li><span class="li">✓</span><span>Membersihkan tubuh dari kotoran</span></li><li><span class="li">✓</span><span>Menjaga kesehatan</span></li></ul></div><div class="gc"><div class="gct">💚 Manfaat Spiritual</div><ul class="ml"><li><span class="li">✓</span><span>Menenangkan hati</span></li><li><span class="li">✓</span><span>Membiasakan hidup bersih dan disiplin</span></li></ul></div></div>'
-      + '<div class="rbox"><h3>💡 Poin Kunci</h3><ul><li>Batal wudhu: buang air, kentut, tidur nyenyak, hilang kesadaran.</li><li>Jika batal → wudhu kembali sebelum shalat.</li></ul></div>'
-    },
-
-    /* Bab 2 — Video Wudhu */
-    { b:1, tag:'Bab 2 · Ruang Simak Video', j:'🎬 Ruang Simak Video — Wudhu',
-      h: '<p class="intro">Klik tombol di bawah untuk melihat video pembelajaran hari ini.</p>'
-        + vidSec([{id:'IkNQvTjZ32c', title:'Panduan Lengkap Berwudhu'},{id:'nxrkDQExMqs', title:'Tata Cara Wudhu yang Benar'}])
-    },
-
-    { b:1, tag:'Bab 2 · Wudhu, Mandi Wajib & Tayamum', j:'Mandi Wajib', h:
-      '<p class="intro"><strong>Mandi wajib</strong> adalah mandi untuk menghilangkan hadas besar agar seseorang kembali suci dan dapat melaksanakan ibadah. Berbeda dengan mandi biasa yang hanya membersihkan kotoran fisik.</p>'
-      + '<div class="ayat"><div class="ayat-l">📜 Dalil Mandi Wajib — QS. Al-Ma\'idah: 6</div><p>"Dan jika kamu junub, maka mandilah."</p><div class="ayat-s">(QS. Al-Ma\'idah: 6)</div></div>'
-      + '<h3 class="mh">⚡ Penyebab Mandi Wajib</h3>'
-      + '<div class="ic"><div class="ic-t">Mandi Wajib Dilakukan Setelah:</div><ul class="ml"><li><span class="li">1</span><span>Mimpi basah</span></li><li><span class="li">2</span><span>Keluar mani</span></li><li><span class="li">3</span><span>Selesai haid bagi perempuan</span></li><li><span class="li">4</span><span>Nifas setelah melahirkan</span></li></ul></div>'
-      + '<h3 class="mh">🚿 Cara Mandi Wajib</h3>'
-      + '<div class="steps"><div class="si"><div class="sn">1</div><div class="st"><strong>Niat mandi wajib</strong> — Berniat menghilangkan hadas besar karena Allah.</div></div><div class="si"><div class="sn">2</div><div class="st"><strong>Membersihkan najis pada tubuh</strong> — Bersihkan terlebih dahulu jika ada najis.</div></div><div class="si"><div class="sn">3</div><div class="st"><strong>Mengguyur seluruh tubuh sampai rata</strong> — Semua bagian tubuh harus terkena air tanpa terkecuali.</div></div></div>'
-      + '<h3 class="mh">🌟 Hikmah Mandi Wajib</h3>'
-      + '<div class="ic"><div class="ic-t">Manfaat Mandi Wajib</div><ul class="ml"><li><span class="li">✓</span><span>Membersihkan tubuh</span></li><li><span class="li">✓</span><span>Menyucikan diri sebelum ibadah</span></li><li><span class="li">✓</span><span>Membuat badan segar dan sehat</span></li><li><span class="li">✓</span><span>Melatih hidup bersih</span></li></ul></div>'
-      + '<div class="rbox"><h3>💡 Poin Kunci</h3><ul><li>Mandi wajib = hilangkan hadas besar.</li><li>Caranya: niat + bersihkan najis + ratakan air ke seluruh tubuh.</li></ul></div>'
-    },
-
-    /* Bab 2 — Video Mandi Wajib */
-    { b:1, tag:'Bab 2 · Ruang Simak Video', j:'🎬 Ruang Simak Video — Mandi Wajib',
-      h: '<p class="intro">Klik tombol di bawah untuk melihat video pembelajaran hari ini.</p>'
-        + vidSec([{id:'oD8BZrxiBJI', title:'Panduan Mandi Wajib (Mandi Junub)'}])
-    },
-
-    { b:1, tag:'Bab 2 · Wudhu, Mandi Wajib & Tayamum', j:'Tayamum', h:
-      '<p class="intro"><strong>Tayamum</strong> adalah bersuci menggunakan debu yang bersih sebagai pengganti wudhu atau mandi wajib ketika tidak ada air. Islam memberikan kemudahan kepada umatnya agar tetap dapat beribadah dalam berbagai keadaan.</p>'
-      + '<div class="ayat"><div class="ayat-l">📜 Dalil Tayamum — QS. Al-Ma\'idah: 6</div><p>"Jika kamu tidak memperoleh air, maka bertayammumlah dengan debu yang baik (suci)."</p><div class="ayat-s">(QS. Al-Ma\'idah: 6)</div></div>'
-      + '<h3 class="mh">❓ Kapan Tayamum Boleh Dilakukan?</h3>'
-      + '<div class="ic"><div class="ic-t">Syarat Boleh Tayamum</div><ul class="ml"><li><span class="li">1</span><span>Tidak ada air</span></li><li><span class="li">2</span><span>Sedang sakit dan tidak boleh terkena air</span></li><li><span class="li">3</span><span>Air sangat sulit ditemukan</span></li></ul></div>'
-      + '<h3 class="mh">🤲 Cara Tayamum</h3>'
-      + '<div class="steps"><div class="si"><div class="sn">1</div><div class="st"><strong>Niat</strong> — Berniat tayamum sebagai pengganti wudhu/mandi wajib karena Allah.</div></div><div class="si"><div class="sn">2</div><div class="st"><strong>Menepukkan tangan ke debu bersih</strong> — Tepuk kedua telapak tangan ke tanah/debu yang suci.</div></div><div class="si"><div class="sn">3</div><div class="st"><strong>Mengusap wajah</strong> — Usap seluruh permukaan wajah dengan telapak tangan berdebu.</div></div><div class="si"><div class="sn">4</div><div class="st"><strong>Mengusap kedua tangan</strong> — Usap punggung tangan kanan dengan tangan kiri, lalu sebaliknya.</div></div></div>'
-      + '<div class="rbox"><h3>💡 Rangkuman Bab 2</h3><ul><li>Wudhu: 6 rukun wajib berurutan — hilangkan hadas kecil.</li><li>Mandi Wajib: niat + ratakan air ke seluruh tubuh — hilangkan hadas besar.</li><li>Tayamum: debu bersih pengganti wudhu/mandi saat tidak ada air.</li></ul></div>'
-    },
-
-    /* Bab 2 — Video Tayamum */
-    { b:1, tag:'Bab 2 · Ruang Simak Video', j:'🎬 Ruang Simak Video — Tayamum',
-      h: '<p class="intro">Klik tombol di bawah untuk melihat video pembelajaran hari ini.</p>'
-        + vidSec([{id:'Zvc5GSyW9Sw', title:'Tata Cara Tayamum yang Benar'}])
-    },
-
-    /* Bab 2 — Quiz */
-    { b:1, tag:'Bab 2 · Mari Mengingat Kembali', j:'📝 Mari Mengingat Kembali',
-      h: '<p class="intro">Setelah selesai menonton, yuk jawab pertanyaan di bawah ini!</p>'
-        + quiz(
-            'https://docs.google.com/forms/d/e/1FAIpQLSdBVOSI9OnjHUd6Z1Jji6z5_-fcJlBAHve9VxSnR8JysYHJkQ/viewform?embedded=true',
-            'https://docs.google.com/forms/d/e/1FAIpQLSdBVOSI9OnjHUd6Z1Jji6z5_-fcJlBAHve9VxSnR8JysYHJkQ/viewform',
-            'Mari Mengingat Kembali'
-          )
-    },
-
-    /* Bab 2 — Game */
-    { b:1, tag:'Bab 2 · Pojok Game Hari Ini', j:'🎮 Pojok Game Hari Ini',
-      h: '<p class="intro">Biar makin paham, yuk selesaikan tantangan game berikut!</p>'
-        + game('https://gemini.google.com/share/522e20ecbbbc', 'Pojok Game Hari Ini')
-    },
-
-    /* ═══════════ BAB 3 ═══════════ */
-    { b:2, tag:'Bab 3 · Najis & Cara Mensucikannya', j:'Pengertian Najis', h:
-      '<p class="intro"><strong>Najis</strong> adalah kotoran yang membuat tubuh, pakaian, atau tempat menjadi tidak suci. Dalam agama Islam, seorang muslim harus menjaga kebersihan dari najis, terutama sebelum melaksanakan ibadah seperti shalat.</p>'
-      + '<div class="body-txt"><p>Jika tubuh atau pakaian terkena najis, najis tersebut harus dibersihkan terlebih dahulu agar ibadah menjadi sah. Islam mengajarkan umatnya untuk hidup bersih karena kebersihan merupakan bagian dari iman.</p><p>Najis dapat berasal dari manusia, hewan, maupun benda tertentu yang kotor. Dalam kehidupan sehari-hari kita sering menemukan najis, seperti air kencing, darah, dan kotoran hewan.</p></div>'
-      + '<div class="rbox"><h3>💡 Poin Kunci</h3><ul><li>Najis = kotoran yang membuat tubuh/pakaian/tempat tidak suci.</li><li>Harus dibersihkan sebelum ibadah agar ibadah sah.</li></ul></div>'
-    },
-
-    { b:2, tag:'Bab 3 · Najis & Cara Mensucikannya', j:'Macam-Macam Najis', h:
-      '<p class="intro">Najis dibagi menjadi <strong>tiga macam</strong>: najis ringan, sedang, dan berat — masing-masing memiliki cara membersihkan yang berbeda.</p>'
-      + '<table class="ntbl"><thead><tr><th>Jenis Najis</th><th>Nama Arab</th><th>Contoh</th><th>Cara Membersihkan</th></tr></thead>'
-      + '<tbody>'
-      + '<tr><td><span class="badge br">Ringan</span></td><td>Mukhaffafah</td><td>Air kencing bayi laki-laki yang belum makan/minum selain ASI</td><td>Cukup dipercikkan air bersih pada bagian yang terkena</td></tr>'
-      + '<tr><td><span class="badge bs">Sedang</span></td><td>Mutawassithah</td><td>Air kencing, darah, kotoran manusia, kotoran hewan</td><td>Dicuci dengan air bersih sampai hilang warna, bau, dan kotorannya</td></tr>'
-      + '<tr><td><span class="badge bb">Berat</span></td><td>Mughalazah</td><td>Air liur anjing dan babi</td><td>Dicuci 7 kali; salah satunya menggunakan tanah atau debu bersih</td></tr>'
-      + '</tbody></table>'
-      + '<div class="rbox"><h3>💡 Hafalkan!</h3><ul><li><strong>Ringan</strong> → percikkan air — contoh: air kencing bayi ASI.</li><li><strong>Sedang</strong> → cuci sampai bersih — contoh: air kencing, darah.</li><li><strong>Berat</strong> → cuci 7 kali + tanah — contoh: liur anjing/babi.</li></ul></div>'
-    },
-
-    { b:2, tag:'Bab 3 · Najis & Cara Mensucikannya', j:'Cara Mensucikan Najis & Hikmahnya', h:
-      '<p class="intro">Najis harus dibersihkan agar tubuh, pakaian, dan tempat kembali suci. Membersihkan najis dilakukan dengan air bersih sampai benar-benar hilang kotoran, bau, dan warnanya.</p>'
-      + '<h3 class="mh">🧼 Langkah Membersihkan Najis</h3>'
-      + '<div class="steps"><div class="si"><div class="sn">1</div><div class="st"><strong>Singkirkan benda najisnya</strong> — Buang atau bersihkan benda yang mengandung najis terlebih dahulu.</div></div><div class="si"><div class="sn">2</div><div class="st"><strong>Cuci dengan air bersih</strong> — Siram atau cuci bagian yang terkena najis sampai benar-benar hilang.</div></div><div class="si"><div class="sn">3</div><div class="st"><strong>Pastikan bau, warna, dan kotoran hilang</strong> — Baru dianggap suci jika ketiga hal ini tidak ada lagi.</div></div></div>'
-      + '<h3 class="mh">📌 Contoh Penerapan</h3>'
-      + '<div class="ic"><div class="ic-t">Kasus Najis Sehari-hari</div><ul class="ml"><li><span class="li">👔</span><span>Baju terkena darah → harus dicuci hingga bersih</span></li><li><span class="li">🏠</span><span>Lantai terkena air kencing → harus dipel menggunakan air bersih</span></li><li><span class="li">👟</span><span>Sepatu terkena kotoran hewan → harus dicuci bersih dengan air</span></li></ul></div>'
-      + '<h3 class="mh">🌟 Hikmah Menjaga Kebersihan dari Najis</h3>'
-      + '<div class="body-txt"><p>Menjaga diri dari najis memiliki banyak manfaat. Tubuh menjadi lebih sehat, lingkungan menjadi bersih, dan ibadah menjadi sah. Orang yang hidup bersih juga akan merasa nyaman dan disukai teman-temannya.</p><p>Sebagai anak muslim, kita harus membiasakan hidup bersih setiap hari, seperti mencuci tangan, membersihkan pakaian, dan menjaga kebersihan rumah maupun sekolah.</p></div>'
-      + '<div class="rbox"><h3>💡 Rangkuman Bab 3</h3><ul><li>3 jenis najis: ringan, sedang, berat — cara membersihkan berbeda.</li><li>Langkah umum: singkirkan najis → cuci air bersih → pastikan bau/warna/kotor hilang.</li><li>Manfaat: tubuh sehat, ibadah sah, lingkungan nyaman.</li></ul></div>'
-    },
-
-    /* Bab 3 — Video */
-    { b:2, tag:'Bab 3 · Lihat dan Pelajari, Yuk!', j:'🎬 Lihat dan Pelajari, Yuk!',
-      h: '<p class="intro">Klik tombol di bawah untuk menonton video pembelajaran hari ini.</p>'
-        + vidSec([{id:'g-sPqwKa0oE', title:'Panduan Najis & Cara Mensucikan'},{id:'YVW-gcf5DGU', title:'Thaharah dan Ibadah'}])
-    },
-
-    /* Bab 3 — Quiz */
-    { b:2, tag:'Bab 3 · Mari Mengingat Kembali', j:'📝 Mari Mengingat Kembali',
-      h: '<p class="intro">Setelah menonton, ayo jawab pertanyaan di sini!</p>'
-        + quiz(
-            'https://forms.gle/qfTKXwz8baBahFti9',
-            'https://forms.gle/qfTKXwz8baBahFti9',
-            'Mari Mengingat Kembali'
-          )
-    },
-
-    /* Bab 3 — Game */
-    { b:2, tag:'Bab 3 · Halo Detektif!', j:'🎮 Halo Detektif!',
-      h: '<p class="intro">Biar tambah paham, ayo mainkan game berikut!</p>'
-        + game('https://gemini.google.com/share/ec526f90f967', 'Halo Detektif!')
-    },
-
-    /* ═══════════ BAB 4 ═══════════ */
-    { b:3, tag:'Bab 4 · Macam-Macam Air', j:'Air Suci & Mensucikan', h:
-      '<p class="intro">Air merupakan alat utama untuk bersuci dalam Islam. Air digunakan untuk berwudhu, mandi wajib, dan membersihkan najis. Namun, tidak semua air dapat digunakan untuk bersuci.</p>'
-      + '<div class="ayat"><div class="ayat-l">📜 QS. Al-Furqan: 48</div><p>"Dan Kami turunkan dari langit air yang suci."</p><div class="ayat-s">(QS. Al-Furqan: 48)</div></div>'
-      + '<div class="body-txt"><p>Air suci dan mensucikan adalah air yang bersih dan dapat digunakan untuk bersuci. Air ini masih alami dan tidak berubah warna, bau, maupun rasanya.</p></div>'
-      + '<div class="g2">'
-      + '<div class="gc"><div class="gct">✅ Contoh Air Suci & Mensucikan</div><ul class="ml"><li><span class="li">🌧</span><span>Air hujan</span></li><li><span class="li">🪣</span><span>Air sumur</span></li><li><span class="li">🏞</span><span>Air sungai</span></li><li><span class="li">🌊</span><span>Air laut</span></li><li><span class="li">🏔</span><span>Air danau</span></li><li><span class="li">💧</span><span>Air mata air</span></li></ul></div>'
-      + '<div class="gc"><div class="gct">✅ Dapat Digunakan Untuk</div><ul class="ml"><li><span class="li">→</span><span>Wudhu</span></li><li><span class="li">→</span><span>Mandi wajib</span></li><li><span class="li">→</span><span>Membersihkan najis</span></li></ul></div>'
-      + '</div>'
-      + '<div class="rbox"><h3>💡 Poin Kunci</h3><ul><li>Air suci & mensucikan = masih alami, tidak berubah warna/bau/rasa.</li><li>Contoh: hujan, sumur, sungai, laut, danau, mata air.</li></ul></div>'
-    },
-
-    { b:3, tag:'Bab 4 · Macam-Macam Air', j:'Air Suci tapi Tidak Mensucikan', h:
-      '<p class="intro">Ada jenis air yang bersih dan boleh diminum, tetapi <strong>tidak boleh</strong> digunakan untuk bersuci karena sudah berubah akibat tercampur sesuatu yang suci.</p>'
-      + '<div class="ic"><div class="ic-t">🥤 Contoh Air Suci tapi Tidak Mensucikan</div><ul class="ml"><li><span class="li">🍵</span><span><strong>Air teh</strong> — sudah berubah warna kecoklatan</span></li><li><span class="li">☕</span><span><strong>Air kopi</strong> — sudah berubah warna dan aroma</span></li><li><span class="li">🥛</span><span><strong>Air susu</strong> — sudah tercampur susu</span></li><li><span class="li">🍹</span><span><strong>Air sirup</strong> — sudah berubah warna dan rasa</span></li></ul></div>'
-      + '<div class="body-txt"><p>Air tersebut boleh diminum, tetapi tidak dapat digunakan untuk wudhu atau mandi wajib karena sudah berubah warna, rasa, atau baunya.</p><p><em>Misalnya</em>, air putih yang dicampur sirup menjadi merah dan manis. Air itu tetap bersih untuk diminum, tetapi tidak dapat dipakai untuk bersuci.</p></div>'
-      + '<div class="rbox"><h3>💡 Poin Kunci</h3><ul><li>Air teh, kopi, susu, sirup = suci (boleh diminum) tapi TIDAK mensucikan.</li><li>Tidak bisa dipakai untuk wudhu atau mandi wajib.</li></ul></div>'
-    },
-
-    { b:3, tag:'Bab 4 · Macam-Macam Air', j:'Air Najis & Ciri-Ciri Air Bersih', h:
-      '<p class="intro"><strong>Air najis</strong> adalah air yang terkena najis sehingga tidak suci lagi dan tidak boleh digunakan untuk bersuci. Biasanya mengalami perubahan warna, bau, atau rasa.</p>'
-      + '<div class="ic"><div class="ic-t">❌ Contoh Air Najis</div><ul class="ml"><li><span class="li">✗</span><span>Air yang terkena air kencing</span></li><li><span class="li">✗</span><span>Air yang terkena darah</span></li><li><span class="li">✗</span><span>Air yang tercampur kotoran hewan</span></li></ul></div>'
-      + '<div class="body-txt"><p><em>Contoh:</em> Air di ember terkena kotoran tikus hingga berbau. Air tersebut tidak boleh digunakan untuk wudhu.</p></div>'
-      + '<h3 class="mh">🔍 Ciri-Ciri Air Bersih (Boleh untuk Bersuci)</h3>'
-      + '<div class="steps"><div class="si"><div class="sn">1</div><div class="st"><strong>Tidak berbau</strong> — Air tidak memiliki bau tidak sedap.</div></div><div class="si"><div class="sn">2</div><div class="st"><strong>Tidak berubah warna</strong> — Air berwarna jernih alami, tidak berubah karena najis.</div></div><div class="si"><div class="sn">3</div><div class="st"><strong>Tidak berubah rasa</strong> — Air berasa netral (tawar), tidak berubah karena najis.</div></div><div class="si"><div class="sn">4</div><div class="st"><strong>Tidak kotor</strong> — Air tidak mengandung kotoran yang terlihat.</div></div></div>'
-      + '<div class="rbox"><h3>💡 Poin Kunci</h3><ul><li>Air najis: berubah warna/bau/rasa karena najis → tidak boleh untuk bersuci.</li><li>Air bersih: tidak berbau, tidak berubah warna, tidak berubah rasa, tidak kotor.</li></ul></div>'
-    },
-
-    { b:3, tag:'Bab 4 · Macam-Macam Air', j:'Hemat Air & Dalil Al-Qur\'an', h:
-      '<p class="intro">Walaupun air digunakan untuk bersuci, Islam mengajarkan kita untuk tidak boros dalam menggunakannya. Hemat air adalah bagian dari akhlak mulia seorang muslim.</p>'
-      + '<div class="ayat"><div class="ayat-l">📜 QS. Al-Furqan: 48</div><p>"Dan Kami turunkan dari langit air yang suci."</p><div class="ayat-s">(QS. Al-Furqan: 48)</div></div>'
-      + '<div class="ic"><div class="ic-t">✅ Cara Menghemat Air</div><ul class="ml"><li><span class="li">✓</span><span>Menutup keran setelah digunakan</span></li><li><span class="li">✓</span><span>Menggunakan air secukupnya saat wudhu</span></li><li><span class="li">✓</span><span>Tidak bermain-main dengan air secara berlebihan</span></li></ul></div>'
-      + '<div class="rbox"><h3>💡 Rangkuman Bab 4</h3><ul><li>Air suci & mensucikan: hujan, sumur, sungai, laut, danau, mata air.</li><li>Air suci tidak mensucikan: teh, kopi, susu, sirup.</li><li>Air najis: terkena najis, berubah warna/bau/rasa → tidak boleh bersuci.</li><li>Gunakan air secukupnya — hemat air adalah bagian dari ibadah.</li></ul></div>'
-    },
-
-    /* Bab 4 — Video */
-    { b:3, tag:'Bab 4 · Tontonan Seru Hari Ini', j:'🎬 Tontonan Seru Hari Ini',
-      h: '<p class="intro">Klik tombol di bawah untuk menonton video pembelajaran hari ini.</p>'
-        + vidSec([{id:'oD8BZrxiBJI', title:'Fikih Air untuk Bersuci'}])
-    },
-
-    /* Bab 4 — Quiz */
-    { b:3, tag:'Bab 4 · Seberapa Pahamkah Kamu?', j:'📝 Seberapa Pahamkah Kamu?',
-      h: '<p class="intro">Setelah selesai menonton, mari menjawab pertanyaan berikut!</p>'
-        + quiz(
-            'https://docs.google.com/forms/d/e/1FAIpQLScgj8oCN8vIKdm07ciwG-l4Vf1yZhYORM7JFr9UAe-fYSF-2Q/viewform?embedded=true',
-            'https://docs.google.com/forms/d/e/1FAIpQLScgj8oCN8vIKdm07ciwG-l4Vf1yZhYORM7JFr9UAe-fYSF-2Q/viewform',
-            'Seberapa Pahamkah Kamu?'
-          )
-    },
-
-    /* Bab 4 — Game */
-    { b:3, tag:'Bab 4 · Main Sambil Belajar!', j:'🎮 Main Sambil Belajar!',
-      h: '<p class="intro">Yuk selesaikan tantangan di game ini!</p>'
-        + game('https://gemini.google.com/share/c374aa02184c', 'Main Sambil Belajar!')
-    },
-
-    /* ═══════════ BAB 5 ═══════════ */
-    { b:4, tag:'Bab 5 · Hikmah Thaharah & Penerapannya', j:'Hikmah Thaharah', h:
-      '<p class="intro">Thaharah atau bersuci bukan hanya membuat tubuh bersih, tetapi juga memiliki banyak manfaat dalam kehidupan sehari-hari. Islam mengajarkan umatnya untuk selalu menjaga kebersihan karena kebersihan merupakan bagian dari iman.</p>'
-      + '<h3 class="mh">🌟 5 Hikmah Thaharah</h3>'
-      + '<div class="steps">'
-      + '<div class="si"><div class="sn">1</div><div class="st"><strong>Tubuh Menjadi Bersih dan Sehat</strong><br>Tubuh yang bersih akan terhindar dari kuman dan penyakit. Rajin mandi, mencuci tangan, dan menjaga kebersihan pakaian membuat tubuh terasa segar dan nyaman.</div></div>'
-      + '<div class="si"><div class="sn">2</div><div class="st"><strong>Ibadah Menjadi Sah</strong><br>Sebelum melaksanakan ibadah seperti shalat, seorang muslim harus berada dalam keadaan suci. Dengan bersuci, ibadah yang dilakukan menjadi sah dan lebih khusyuk.</div></div>'
-      + '<div class="si"><div class="sn">3</div><div class="st"><strong>Membiasakan Hidup Disiplin</strong><br>Thaharah mengajarkan kita untuk hidup rapi dan teratur. Anak yang terbiasa menjaga kebersihan akan menjadi pribadi yang disiplin dan bertanggung jawab.</div></div>'
-      + '<div class="si"><div class="sn">4</div><div class="st"><strong>Membuat Lingkungan Nyaman</strong><br>Lingkungan yang bersih membuat rumah, sekolah, dan tempat ibadah menjadi nyaman. Orang-orang juga akan senang berada di tempat yang bersih.</div></div>'
-      + '<div class="si"><div class="sn">5</div><div class="st"><strong>Disukai Allah SWT</strong><br>Allah SWT menyukai orang-orang yang menjaga kebersihan dan kesucian. Oleh karena itu, hidup bersih termasuk perbuatan baik yang mendapat pahala.</div></div>'
-      + '</div>'
-      + '<div class="rbox"><h3>💡 Poin Kunci</h3><ul><li>5 hikmah: tubuh sehat, ibadah sah, hidup disiplin, lingkungan nyaman, disukai Allah.</li><li>Islam mengajarkan selalu menjaga kebersihan karena itu bagian dari iman.</li></ul></div>'
-    },
-
-    { b:4, tag:'Bab 5 · Hikmah Thaharah & Penerapannya', j:'Penerapan Thaharah Sehari-hari', h:
-      '<p class="intro">Menjaga kebersihan dapat dilakukan setiap hari dengan kebiasaan sederhana. Kebiasaan baik tersebut harus dilakukan sejak kecil agar menjadi bagian dari kehidupan sehari-hari.</p>'
-      + '<h3 class="mh">🗓️ Kebiasaan Bersih Setiap Hari</h3>'
-      + '<div class="g2">'
-      + '<div class="gc"><div class="gct">🧴 Kebersihan Diri</div><ul class="ml"><li><span class="li">✓</span><span>Mandi secara teratur</span></li><li><span class="li">✓</span><span>Menggosok gigi</span></li><li><span class="li">✓</span><span>Memotong kuku</span></li><li><span class="li">✓</span><span>Mencuci tangan sebelum makan</span></li></ul></div>'
-      + '<div class="gc"><div class="gct">🏠 Kebersihan Lingkungan</div><ul class="ml"><li><span class="li">✓</span><span>Membersihkan kamar tidur</span></li><li><span class="li">✓</span><span>Membuang sampah pada tempatnya</span></li><li><span class="li">✓</span><span>Membersihkan pakaian yang kotor</span></li></ul></div>'
-      + '</div>'
-      + '<div class="rbox"><h3>💡 Poin Kunci</h3><ul><li>Terapkan thaharah setiap hari: mandi, gosok gigi, potong kuku, cuci tangan.</li><li>Mulai dari kebiasaan kecil untuk membentuk karakter bersih seumur hidup.</li></ul></div>'
-    },
-
-    { b:4, tag:'Bab 5 · Hikmah Thaharah & Penerapannya', j:'Sikap yang Harus Dibiasakan', h:
-      '<p class="intro">Sebagai anak muslim, kita harus membiasakan diri dengan sikap-sikap yang mencerminkan nilai thaharah dalam kehidupan sehari-hari.</p>'
-      + '<h3 class="mh">✅ Sikap Anak Muslim yang Baik</h3>'
-      + '<div class="steps">'
-      + '<div class="si"><div class="sn">1</div><div class="st"><strong>Menjaga kebersihan tubuh</strong> — Mandi teratur, gosok gigi, dan berpakaian bersih setiap hari.</div></div>'
-      + '<div class="si"><div class="sn">2</div><div class="st"><strong>Menjaga kebersihan rumah dan sekolah</strong> — Ikut serta membersihkan lingkungan tempat tinggal dan belajar.</div></div>'
-      + '<div class="si"><div class="sn">3</div><div class="st"><strong>Tidak membuang sampah sembarangan</strong> — Selalu buang sampah di tempat yang sudah disediakan.</div></div>'
-      + '<div class="si"><div class="sn">4</div><div class="st"><strong>Rajin berwudhu sebelum shalat</strong> — Berwudhu dengan benar setiap kali akan melaksanakan shalat.</div></div>'
-      + '<div class="si"><div class="sn">5</div><div class="st"><strong>Membantu orang tua membersihkan rumah</strong> — Menunjukkan rasa tanggung jawab dan kepedulian terhadap kebersihan keluarga.</div></div>'
-      + '</div>'
-      + '<div class="rbox"><h3>💡 Rangkuman Bab 5</h3><ul><li>5 hikmah thaharah: sehat, ibadah sah, disiplin, lingkungan nyaman, disukai Allah.</li><li>Terapkan setiap hari: mandi, gosok gigi, cuci tangan, wudhu sebelum shalat.</li><li>Biasakan sikap bersih sejak kecil sebagai cerminan iman yang kuat.</li></ul></div>'
-    },
-
-    /* Bab 5 — Video */
-    { b:4, tag:'Bab 5 · Mari Menonton Bersama', j:'🎬 Mari Menonton Bersama',
-      h: '<p class="intro">Klik tombol di bawah untuk menyimak video pembelajaran hari ini.</p>'
-        + vidSec([{id:'IkNQvTjZ32c', title:'Hikmah Thaharah dalam Kehidupan'}])
-    },
-
-    /* Bab 5 — Quiz */
-    { b:4, tag:'Bab 5 · Asah Pengetahuanmu', j:'📝 Asah Pengetahuanmu',
-      h: '<p class="intro">Setelah selesai menonton video pembelajaran, ayo jawab pertanyaan berikut!</p>'
-        + quiz(
-            'https://forms.gle/zop6YM6X6NieGSmt7',
-            'https://forms.gle/zop6YM6X6NieGSmt7',
-            'Asah Pengetahuanmu'
-          )
-    },
-
-    /* Bab 5 — Game */
-    { b:4, tag:'Bab 5 · Waktunya Bermain!', j:'🎮 Waktunya Bermain!',
-      h: '<p class="intro">Yuk mainkan games di bawah ini!</p>'
-        + game('https://gemini.google.com/share/f79c06fbdc7f', 'Waktunya Bermain!')
+    // Buka bab yang sesuai
+    var babToggler = document.querySelector('[data-bab="' + info.bab + '"]');
+    var subbabList = document.getElementById('subbab-' + info.bab);
+    if (babToggler && subbabList) {
+      babToggler.classList.add('open', 'aktif');
+      subbabList.classList.add('open');
     }
 
-  ]; /* ── akhir array M ── */
+    // Tandai subbab yang aktif
+    var subbabBtn = document.querySelector('[data-id="' + id + '"]');
+    if (subbabBtn) subbabBtn.classList.add('aktif');
+  }
 
-
-  /* ============================================================
-     STATE & ENGINE
-     ============================================================ */
-  var cur     = 0;
-  var TOTAL   = M.length;
-  var visited = new Set([0]);
-
-  function go(idx) {
-    if (idx < 0 || idx >= TOTAL) return;
-    var m = M[idx];
-    cur = idx;
-    visited.add(idx);
-
-    /* Render konten */
-    document.getElementById('ct-body').innerHTML =
-      '<div class="c-hdr"><span class="c-tag">' + m.tag + '</span><h1>' + m.j + '</h1></div>' + m.h;
-
-    /* Scroll */
-    window.scrollTo({top:0, behavior:'smooth'});
-
-    /* Breadcrumb */
-    document.getElementById('cc').textContent = m.j;
-
-    /* Sidebar: subbab aktif & centang */
-    document.querySelectorAll('.sb').forEach(function(b){
-      var i = parseInt(b.getAttribute('data-i'));
-      b.classList.toggle('on', i === idx);
-      if (visited.has(i)) b.classList.add('done');
+  // ---- Klik bab toggler (accordion) ----
+  document.querySelectorAll('.bab-toggler').forEach(function(toggler) {
+    toggler.addEventListener('click', function() {
+      var bab = this.getAttribute('data-bab');
+      var subbabList = document.getElementById('subbab-' + bab);
+      this.classList.toggle('open');
+      subbabList.classList.toggle('open');
     });
+  });
 
-    /* Bab aktif */
-    document.querySelectorAll('.bab-btn').forEach(function(b){
-      var bi = parseInt(b.getAttribute('data-b'));
-      var match = bi === m.b;
-      b.classList.toggle('on', match);
-      if (match) {
-        b.classList.add('open');
-        var sl = document.getElementById('sl' + bi);
-        if (sl) sl.classList.add('open');
-      }
+  // ---- Klik subbab ----
+  document.querySelectorAll('.subbab-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var id = this.getAttribute('data-id');
+      pindah(id);
     });
+  });
 
-    updNav(idx);
-    updProg();
-    closeSB();
-  }
+  // ---- Toggle sidebar di mobile ----
+  var toggleBtn = document.getElementById('toggleSidebar');
+  var sidebar   = document.getElementById('sidebar');
+  toggleBtn.addEventListener('click', function() {
+    sidebar.classList.toggle('open');
+    this.textContent = sidebar.classList.contains('open') ? '✕ Tutup Daftar Bab' : '☰ Daftar Bab';
+  });
 
-  function updNav(idx) {
-    document.getElementById('btn-p').disabled = (idx === 0);
-    document.getElementById('btn-n').disabled = (idx === TOTAL - 1);
-    document.getElementById('pt').textContent = idx > 0       ? M[idx-1].j : '–';
-    document.getElementById('nt').textContent = idx < TOTAL-1 ? M[idx+1].j : '–';
-
-    var d = '';
-    M.forEach(function(_,i){
-      d += '<span class="pd' + (visited.has(i)?' done':'') + (i===idx?' active':'')
-        + '" onclick="go('+i+')" title="'+M[i].j+'"></span>';
-    });
-    document.getElementById('pdots').innerHTML = d;
-  }
-
-  function updProg() {
-    var p = Math.round(visited.size / TOTAL * 100);
-    document.getElementById('pfill').style.width = p + '%';
-    document.getElementById('ptxt').textContent  = p + '%';
-  }
-
-  function togB(btn) {
-    var b  = btn.getAttribute('data-b');
-    var sl = document.getElementById('sl' + b);
-    var op = btn.classList.contains('open');
-    document.querySelectorAll('.bab-btn').forEach(function(x){
-      x.classList.remove('open');
-      var s = document.getElementById('sl' + x.getAttribute('data-b'));
-      if (s) s.classList.remove('open');
-    });
-    if (!op) { btn.classList.add('open'); if (sl) sl.classList.add('open'); }
-  }
-
-  function togSB() {
-    var s = document.getElementById('lms-sb');
-    var o = document.getElementById('sb-ov');
-    var op = s.classList.contains('open');
-    s.classList.toggle('open', !op);
-    o.classList.toggle('open', !op);
-  }
-
-  function closeSB() {
-    document.getElementById('lms-sb').classList.remove('open');
-    document.getElementById('sb-ov').classList.remove('open');
-  }
-
-  document.getElementById('sb-ov').addEventListener('click', closeSB);
-
-  /* INIT */
-  go(0);
-  </script>
+  // ---- Inisialisasi: buka bab 1, tandai materi pertama ----
+  perbaruiSidebar('1-1');
+</script>
 
 </body>
 </html>
